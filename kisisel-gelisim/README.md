@@ -1,10 +1,13 @@
 # ( MARKA ADI ) — Kişisel Gelişim ve Yaşam Koçluğu
 
-Drama akademisi sitesinin (`drama-site-v3`) mimarisiyle kurulmuş, ondan ve astroloji sitesinden
-bağımsız tek sayfalık bir Vite projesi. Bu klasör kendi başına çalışır; depo kökündeki dosyalarla ortak bir şeyi yoktur.
+Fotoğraflı, sade ve sakin bir kişisel gelişim / yaşam koçluğu sitesi (Vite çok sayfalı kurulum).
+Bu klasör kendi başına çalışır; depo kökündeki diğer dosyalarla bağımsızdır.
 
-Yön: **fotoğraflı ve sade.** Görsel ağırlığı editoryal doğa fotoğrafları taşır (AI ile üretilir, bkz.
-[ASSETS.md](ASSETS.md)); hareketler yavaş ve azdır — yumuşak belirmeler, hafif paralaks, satır satır başlıklar.
+## Hızlı Yapılandırma (`src/data/site.json`)
+
+Yayın öncesi tüm marka, koç, iletişim, fiyat, takvim ve alan adı bilgilerini **tek bir dosyadan** güncelleyebilirsiniz:
+
+- [src/data/site.json](src/data/site.json) — `brand`, `coach`, `certificate`, `city`, `domain`, `whatsapp`, `email`, `instagram`, `calendarUrl` (Cal.com / Calendly), `prices`, `schedule` ve `heroVideo` ayarları derleme anında `index.html`, `notlar.html`, `kvkk.html`, `sitemap.xml`, `robots.txt` ve JS modüllerine otomatik yansır.
 
 ## Geliştirme
 
@@ -18,7 +21,10 @@ npm start              # Railway / sunucu: dist/'i $PORT üzerinden sunar
 npm run check:media    # public/media içinde eksik görseller
 ```
 
-Sayfalar: `index.html` (ana sayfa), `kvkk.html` (KVKK yer tutucusu, `noindex`).
+Sayfalar:
+- `index.html` — ana sayfa
+- `notlar.html` — 3 kısa editoryal yazı (koçluk/terapi sınırı, yaşam çarkı okuma, 66 gün alışkanlık araştırması)
+- `kvkk.html` — KVKK aydınlatma metni yer tutucusu (`noindex`)
 
 ### Debug (`?debug=1`)
 
@@ -30,56 +36,21 @@ __zirve.jump('#cark')  // bölüme anında kaydır
 
 ## Yayına alma
 
-**Railway** (dramatest3 gibi): yeni servis → bu depo → *Settings → Root Directory* `kisisel-gelisim`,
-Build `npm run build`, Start `npm start`.
+**Railway:** yeni servis → bu depo → *Settings → Root Directory* `kisisel-gelisim`, Build `npm run build`, Start `npm start`.
 
 **Vercel / Netlify:** Root Directory `kisisel-gelisim`, Build `npm run build`, Output `dist`.
 
-## Bölümler
+## Öne çıkan özellikler
 
-| Bölüm | İçerik ve hareket |
-|---|---|
-| Hero | tam ekran şafak fotoğrafı; görsel yavaşça netleşip yerine oturur, başlık satır satır yükselir (~2 sn, tekrar ziyarette 2× hızlı, ilk dokunuşta biter); kaydırınca hafif paralaks |
-| Masthead | zemine göre açık/koyu, aşağı kaydırınca gizlenir |
-| Güven şeridi | sertifika, çevrim içi/yüz yüze, ücretsiz ilk görüşme |
-| I · Programlar | 3 fotoğraflı kart (ana program koyu), detay paneli |
-| II · Yöntem | dikey fotoğraf (paralaks), kelime kelime okuma ışığı, düşünce kökleri, 4 ilke |
-| III · Yaşam Çarkı | 8 alanlı etkileşimli çark, ortalama/denge/odak alanı, öneri metni, sonucu WhatsApp'la gönderme; veriler yalnızca cihazda |
-| Nefes arası | göl fotoğrafı üzerinde 3 ritim (kutu, 4-7-8, uyum), yavaş genişleyen ışık halkası, sesli rehber |
-| IV · Hakkında | koç portresi (perde gibi açılır), alıntı, özgeçmiş, yeterlilikler |
-| V · Süreç | 4 adım + yakın başlangıçlar tablosu |
-| SSS | akordeon |
-| Son çağrı | zirve fotoğrafı, Lao Tzu alıntısı, keşif görüşmesi çağrısı |
+- **Yaşam Çarkı 2.0:** 8 alan × 1–10 etkileşimli çark, puan dağılımına göre otomatik program önerisi, tarihli *"Bugünü kaydet"* (kesikli altın karşılaştırma çizgisi + puan farkı), tarayıcıda yüksek çözünürlüklü **PNG kart indirme**, mobilde yapışık canlı özet çubuğu ve temiz `@media print` çıktısı. Tüm veriler yalnızca cihazda (`localStorage`).
+- **Nefes İstasyonu 2.0:** 3 ritim (Kutu, 4-7-8, Uyum), süre hedefi (`2 dk`, `4 dk`, `Süresiz`), döngü bitiminde sakin kapanış ve Türkçe sesli rehber (`public/audio/nefes-al.mp3`, `tut.mp3`, `nefes-ver.mp3` eklendiğinde otomatik devreye girer).
+- **Süreç ve Konu Seçici:** Ziyaretçinin başlangıç konusunu seçerek kişiselleştirilmiş WhatsApp veya e-posta mesajı oluşturması; `site.json`'da `calendarUrl` girildiğinde *"Takvimden saat seçin"* butonunun otomatik görünmesi.
+- **Editoryal Notlar (`notlar.html`):** Organik arama ve derinlik için 3 zamansız yazı, 1.5 px altın okuma ilerleme çizgisi, tam `FAQPage` + `OfferCatalog` yapısal veri ve `sitemap.xml`.
+- **Opsiyonel Hero Sis Videosu:** `public/media/hero-sis-720.webm` eklenip `site.json`'da `"heroVideo": true` yapıldığında yalnızca masaüstünde, hareket tercihi açıkken ve hızlı bağlantıda devreye girer.
 
-Görseller yokken her `figure.media` içindeki manzara yer tutucusu görünür (`src/js/ui/media.js`).
+## Görseller ve yayın öncesi kontrol
 
-### Erişilebilirlik
-
-- İşletim sistemindeki "hareketi azalt" ayarı ve kalıcı anahtar (`zirve:motion`) desteklenir; bu modda tüm içerik statik ve eksiksiz görünür. JS 5 sn içinde gelmezse aynı moda düşülür.
-- Klavye: atla bağlantısı, `aria-expanded` akordeonlar, `aria-pressed` hareket düğmesi, `aria-live` nefes ve çark çıktıları.
-- Animasyonla bölünen metinler ekran okuyucular için özgün metni korur.
-
-## Ses (opsiyonel)
-
-**Sesli nefes rehberi:** `public/audio/nefes-al.mp3`, `tut.mp3`, `nefes-ver.mp3` dosyaları eklenirse
-(ör. ElevenLabs ile Türkçe, sakin bir sesle) "Sesli rehber" onları çalar. Dosyalar yoksa tarayıcının
-Türkçe konuşma sentezine düşülür.
-
-## Yayın öncesi doldurulacak yer tutucular
-
-`npm run build` sonunda sayım yazdırılır: `( MARKA ADI )`, `( KOÇ ADI )`, `( SERTİFİKA )`, `( FİYAT )`,
-`( TARİH )`, `( ŞEHİR )`, `( ÖZGEÇMİŞ … )`, WhatsApp `905000000000` (tek yerden: `src/js/config.js` + HTML'deki
-`wa.me` bağlantıları), Instagram `#`, `kvkk.html` hukuki metinleri, `https://ALANADI.com/` ve `og-zirve.png` paylaşım görseli.
-
-## Dosya yapısı
-
-```
-index.html · kvkk.html · vite.config.js · ASSETS.md
-public/   favicon.svg · robots.txt · og-zirve.png · media/ (AI görseller) · fonts/ (otomatik)
-scripts/  copy-fonts.mjs · check-placeholders.mjs · check-media.mjs
-src/data/ media.json
-src/styles/ tokens · base · components · sections · fx · kvkk
-src/js/   main · config · prefs · state · gsap · debug
-          ui/     nav · media · whatsapp · routes · faq · wheel · breath
-          motion/ index (orkestra) · heroIntro · parallax · reveals · splitHeads · reading · portrait
-```
+- `public/media/` içinde 15 AI doğa fotoğrafı hazırdır (`ASSETS.md`).
+- **Gerçek portre:** `public/media/koc-portre-1200.webp` (4:5) müşteri tarafından sağlandığında Hakkında bölümündeki çerçeve otomatik fotoğrafa dönüşür.
+- **Danışan notları:** `index.html` içindeki 3 örnek alıntı yayın öncesi gerçek izne dayalı danışan notlarıyla güncellenmelidir.
+- `npm run build` sonunda kalan tüm yer tutucular otomatik sayılır.

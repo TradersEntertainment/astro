@@ -1,4 +1,4 @@
-// Masthead: zemine göre açık/koyu, aşağı hızlı kaydırınca gizlenir, aktif bağlantı ve mobil çekmece menü.
+// Masthead: zemine göre açık/koyu, aşağı hızlı kaydırınca gizlenir, aktif bağlantı, mobil çekmece menü ve 1.5px altın okuma izi.
 const DARK = '.hero, .on-dark, .finale, .footer';
 
 export function initNav() {
@@ -8,6 +8,7 @@ export function initNav() {
     const drawer = document.getElementById('mobile-nav');
     const menuBtn = mh.querySelector('.menu-toggle');
     const drawerLinks = drawer ? [...drawer.querySelectorAll('.drawer__nav a')] : [];
+    const progressBar = document.querySelector('.read-progress span');
     const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     const darks = [...document.querySelectorAll(DARK)];
     const wa = document.querySelector('.wa-float');
@@ -51,7 +52,6 @@ export function initNav() {
         const y = scrollY;
         if (menuOpen && innerWidth > 1080) setMenu(false);
         const probe = (mh.offsetHeight || 72) / 2;
-        // altındaki zemin koyu mu?
         const dark = darks.some((el) => { const r = el.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; });
         const atTop = hero ? hero.getBoundingClientRect().bottom > probe + 10 && y < 40 : y < 40;
         mh.classList.toggle('is-solid', !menuOpen && !dark && !atTop);
@@ -60,6 +60,11 @@ export function initNav() {
         if (!menuOpen && down && y > innerHeight * 1.2) mh.classList.add('is-hidden');
         else if (up || menuOpen) mh.classList.remove('is-hidden');
         lastY = y;
+        // 1.5px altın okuma izi
+        if (progressBar) {
+            const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+            progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max)).toFixed(4)})`;
+        }
         // aktif bağlantı
         let active = -1;
         targets.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * 0.4) active = i; });

@@ -1,0 +1,25 @@
+{
+  "brand": "( MARKA ADI )",
+  "tagline": "Kişisel Gelişim · Yaşam Koçluğu",
+  "coach": "( KOÇ ADI )",
+  "certificate": "( SERTİFİKA )",
+  "certificateOrg": "( Kurum )",
+  "education": "( Bölüm · Üniversite )",
+  "experience": "( X yıl · Y+ danışan )",
+  "city": "( ŞEHİR )",
+  "domain": "https://ALANADI.com",
+  "whatsapp": "905000000000",
+  "email": "( E-POSTA )",
+  "instagram": "#",
+  "calendarUrl": "",
+  "heroVideo": false,
+  "prices": {
+    "donusum": "( FİYAT )",
+    "odak": "( FİYAT )"
+  },
+  "schedule": [
+    { "program": "Dönüşüm Programı · 8 hafta", "start": "( TARİH )", "slot": "( Gün · Saat )", "status": "Kayıt açık", "open": true },
+    { "program": "Dönüşüm Programı · 8 hafta", "start": "( TARİH )", "slot": "( Gün · Saat )", "status": "Az yer kaldı", "open": false },
+    { "program": "Odak Seansı", "start": "Her hafta", "slot": "Esnek", "status": "Uygun", "open": true }
+  ]
+}

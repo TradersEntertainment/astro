@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /kvkk.html
+Sitemap: https://ALANADI.com/sitemap.xml

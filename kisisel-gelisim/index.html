@@ -4,42 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>(function(){var d=document.documentElement;d.classList.remove('no-js');var s=null;try{s=localStorage.getItem('zirve:motion')}catch(e){}var r=s?s==='reduced':matchMedia('(prefers-reduced-motion: reduce)').matches;d.dataset.motion=r?'reduced':'full';setTimeout(function(){if(d.dataset.motion==='full'&&!d.classList.contains('motion-ready'))d.dataset.motion='reduced'},5000);})();</script>
-    <!-- YER TUTUCULAR: ( MARKA ADI ) · ( KOÇ ADI ) · ( SERTİFİKA ) · ( FİYAT ) · ( TARİH ) · ( ŞEHİR ) · 905000000000 · Instagram "#" · https://ALANADI.com/ — yayın öncesi tek seferde değiştirin (npm run build sonunda sayım yazdırılır) -->
-    <title>( MARKA ADI ) — Kişisel Gelişim ve Yaşam Koçluğu | Kendi Rotanızı Çizin</title>
+    <!-- YER TUTUCULAR: src/data/site.json dosyasından tek seferde güncellenir (npm run build sonunda kalan yer tutucular sayılır) -->
+    <title>{{brand}} — Kişisel Gelişim ve Yaşam Koçluğu | Kendi Rotanızı Çizin</title>
     <meta name="description" content="Kişisel gelişim motivasyon sözlerinden ibaret değildir. Birebir yaşam koçluğu, 8 haftalık dönüşüm programı ve ücretsiz keşif görüşmesi. Yaşam çarkınızı çizin, nefes alıştırmasını deneyin.">
-    <link rel="canonical" href="https://ALANADI.com/">
+    <link rel="canonical" href="{{domain}}/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/serif-400i.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#14171e">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
-    <meta property="og:site_name" content="( MARKA ADI ) — Kişisel Gelişim">
-    <meta property="og:title" content="( MARKA ADI ) — Zirve bir yer değil, bir yöndür">
+    <meta property="og:site_name" content="{{brand}} — Kişisel Gelişim">
+    <meta property="og:title" content="{{brand}} — Zirve bir yer değil, bir yöndür">
     <meta property="og:description" content="Birebir yaşam koçluğu: kendini tanımaktan küçük ve kalıcı adımlara. İlk görüşme ücretsiz.">
-    <meta property="og:url" content="https://ALANADI.com/">
-    <meta property="og:image" content="https://ALANADI.com/og-zirve.png">
+    <meta property="og:url" content="{{domain}}/">
+    <meta property="og:image" content="{{domain}}/og-zirve.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://ALANADI.com/og-zirve.png">
+    <meta name="twitter:image" content="{{domain}}/og-zirve.png">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "ProfessionalService",
-          "@id": "https://ALANADI.com/#org",
-          "name": "( MARKA ADI ) — Kişisel Gelişim ve Yaşam Koçluğu",
-          "url": "https://ALANADI.com/",
+          "@id": "{{domain}}/#org",
+          "name": "{{brand}} — Kişisel Gelişim ve Yaşam Koçluğu",
+          "url": "{{domain}}/",
           "description": "Birebir yaşam koçluğu, 8 haftalık dönüşüm programı ve odak seansları; çevrim içi ve yüz yüze.",
           "availableLanguage": "tr",
-          "employee": { "@id": "https://ALANADI.com/#koc" }
+          "employee": { "@id": "{{domain}}/#koc" },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Koçluk Programları",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Keşif Görüşmesi", "description": "30 dakikalık ücretsiz çevrim içi tanışma ve yaşam çarkı değerlendirmesi." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dönüşüm Programı", "description": "8 haftalık, 8 birebir seanslık yapılandırılmış değerler ve alışkanlık sistemi koçluğu." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Odak Seansı", "description": "Tek bir karar, tıkanıklık veya geçiş dönemi için 75 dakikalık yoğun birebir seans." } }
+            ]
+          }
         },
-        { "@type": "Person", "@id": "https://ALANADI.com/#koc", "name": "( KOÇ ADI )", "jobTitle": "Yaşam Koçu" },
+        { "@type": "Person", "@id": "{{domain}}/#koc", "name": "{{coach}}", "jobTitle": "Yaşam Koçu" },
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Koçluk ile terapi arasındaki fark nedir?", "acceptedAnswer": { "@type": "Answer", "text": "Terapi ruh sağlığı sorunlarının tanı ve tedavisiyle ilgilenir; koçluk, işlevsel durumdaki bir kişinin hedeflerini netleştirmesine ve harekete geçmesine eşlik eder." } },
-            { "@type": "Question", "name": "Keşif görüşmesi gerçekten ücretsiz mi?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. 30 dakikalık ilk görüşme tanışma içindir; devam zorunluluğu yoktur." } }
+            { "@type": "Question", "name": "Koçluk ile terapi arasındaki fark nedir?", "acceptedAnswer": { "@type": "Answer", "text": "Terapi, ruh sağlığı sorunlarının tanı ve tedavisiyle ilgilenir ve lisanslı uzmanlar tarafından yapılır. Koçluk ise işlevsel durumdaki bir kişinin bugünden geleceğe doğru hedeflerini netleştirmesine ve harekete geçmesine eşlik eder. Depresyon, yoğun kaygı ya da travma gibi durumlarda sizi bir psikolog veya psikiyatriste yönlendiririm." } },
+            { "@type": "Question", "name": "Keşif görüşmesi gerçekten ücretsiz mi?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. 30 dakikalık ilk görüşme karşılıklı tanışma içindir. Devam etme zorunluluğu yoktur; birlikte çalışmanın size uygun olup olmadığına beraber karar veririz." } },
+            { "@type": "Question", "name": "Seanslar nasıl yapılıyor?", "acceptedAnswer": { "@type": "Answer", "text": "Seanslar çevrim içi görüntülü görüşmeyle yapılır; Türkiye'nin ve dünyanın her yerinden katılabilirsiniz. {{city}}'de yüz yüze görüşme de mümkündür." } },
+            { "@type": "Question", "name": "Sonuç almak ne kadar sürer?", "acceptedAnswer": { "@type": "Answer", "text": "İlk netlik çoğu zaman birkaç seansta gelir. Kalıcı davranış değişikliği ise zaman ister: 2009'da yayımlanan bir araştırmada yeni bir davranışın otomatikleşmesi kişiden kişiye 18 ile 254 gün arasında sürdü, ortanca süre 66 gündü. Bu yüzden ana program sekiz hafta sürer." } },
+            { "@type": "Question", "name": "Paylaştıklarım gizli kalır mı?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. Görüşmelerde konuşulan her şey gizlidir ve izniniz olmadan hiçbir üçüncü kişiyle paylaşılmaz. Sitedeki yaşam çarkı verileri de yalnızca sizin cihazınızda tutulur." } },
+            { "@type": "Question", "name": "Ödeme ve iptal koşulları nelerdir?", "acceptedAnswer": { "@type": "Answer", "text": "Ödeme yöntemleri, taksit imkânı ve seans erteleme koşulları keşif görüşmesinde açıkça paylaşılır." } }
           ]
         }
       ]
@@ -49,6 +62,7 @@
 </head>
 <body>
     <a class="skip" href="#icerik">İçeriğe geç</a>
+    <div class="read-progress" aria-hidden="true"><span></span></div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
@@ -81,11 +95,11 @@
     <!-- ============ MASTHEAD ============ -->
     <header class="masthead" id="masthead">
         <div class="masthead__inner">
-            <a class="brand" href="#ust" aria-label="( MARKA ADI ) — başa dön">
+            <a class="brand" href="#ust" aria-label="{{brand}} — başa dön">
                 <svg class="brand__mark" aria-hidden="true"><use href="#sym-mark"/></svg>
                 <span class="brand__text">
-                    <span class="brand__name">( MARKA ADI )</span>
-                    <span class="brand__sub">Kişisel Gelişim · Yaşam Koçluğu</span>
+                    <span class="brand__name">{{brand}}</span>
+                    <span class="brand__sub">{{tagline}}</span>
                 </span>
             </a>
             <nav class="nav" aria-label="Ana gezinme">
@@ -95,13 +109,14 @@
                 <a href="#nefes">Nefes</a>
                 <a href="#hakkinda">Hakkında</a>
                 <a href="#surec">Süreç</a>
+                <a href="#notlar">Notlar</a>
                 <a href="#sss">SSS</a>
             </nav>
             <div class="masthead__tools">
                 <button class="icon-btn motion-toggle" type="button" aria-pressed="false" aria-label="Animasyonları azalt" title="Animasyonları azalt">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path class="ico-slash" d="M4 20L20 4"/></svg>
                 </button>
-                <a class="btn btn--gold btn--sm" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/905000000000" target="_blank" rel="noopener">Keşif Görüşmesi</a>
+                <a class="btn btn--gold btn--sm" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener">Keşif Görüşmesi</a>
                 <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menüyü aç" title="Menü">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-l1" d="M4 9h16"/><path class="menu-l2" d="M4 15h16"/></svg>
                 </button>
@@ -118,10 +133,11 @@
                 <a href="#nefes"><span>Ara</span>Nefes</a>
                 <a href="#hakkinda"><span>IV</span>Hakkında</a>
                 <a href="#surec"><span>V</span>Süreç</a>
+                <a href="#notlar"><span>VI</span>Notlar</a>
                 <a href="#sss"><span>SSS</span>Merak Edilenler</a>
             </nav>
             <div class="drawer__foot">
-                <a class="btn btn--gold" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/905000000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>Ücretsiz Keşif Görüşmesi</a>
+                <a class="btn btn--gold" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>Ücretsiz Keşif Görüşmesi</a>
             </div>
         </div>
     </div>
@@ -143,7 +159,7 @@
                 <h1 id="hero-title" class="hero__title">Zirve bir yer değil,<br><em>bir yöndür.</em></h1>
                 <p class="hero__lede">Kişisel gelişim motivasyon sözlerinden ibaret değildir. Kendinizi tanımaktan küçük ve kalıcı adımlara; yirmi beş asırlık bilgelik ve bugünün bilimiyle, birebir koçlukla kendi rotanızı çizin.</p>
                 <div class="hero__ctas">
-                    <a class="btn btn--gold" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/905000000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>Ücretsiz Keşif Görüşmesi</a>
+                    <a class="btn btn--gold" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>Ücretsiz Keşif Görüşmesi</a>
                     <a class="btn btn--ghost" href="#programlar">Programları inceleyin</a>
                 </div>
             </div>
@@ -153,8 +169,8 @@
         <!-- ============ KISACA ============ -->
         <section class="facts" aria-label="Kısaca">
             <div class="container facts__row">
-                <p data-reveal><span class="facts__n">01</span><strong>( SERTİFİKA ) onaylı koç</strong><span>Etik kurallara bağlı, gizlilik esaslı çalışma</span></p>
-                <p data-reveal><span class="facts__n">02</span><strong>Çevrim içi ve yüz yüze</strong><span>Türkiye'nin her yerinden ya da ( ŞEHİR )'de</span></p>
+                <p data-reveal><span class="facts__n">01</span><strong>{{certificate}} onaylı koç</strong><span>Etik kurallara bağlı, gizlilik esaslı çalışma</span></p>
+                <p data-reveal><span class="facts__n">02</span><strong>Çevrim içi ve yüz yüze</strong><span>Türkiye'nin her yerinden ya da {{city}}'de</span></p>
                 <p data-reveal><span class="facts__n">03</span><strong>İlk görüşme ücretsiz</strong><span>30 dakika, hiçbir taahhüt yok</span></p>
             </div>
         </section>
@@ -169,7 +185,7 @@
                 </header>
 
                 <div class="programs">
-                    <article class="program" data-reveal>
+                    <article class="program" id="prog-kesif" data-reveal>
                         <figure class="media program__media" data-media="rota-kesif">
                             <div class="media__fallback tone tone--1" aria-hidden="true"></div>
                             <img src="/media/rota-kesif-1200.webp" srcset="/media/rota-kesif-800.webp 800w, /media/rota-kesif-1200.webp 1200w" sizes="(max-width: 959px) 92vw, 33vw" width="1200" height="900" alt="Temsili görsel: sisli bir sabahta patikanın başlangıcı" loading="lazy" decoding="async">
@@ -187,12 +203,12 @@
                                     <li>Önceliklerinizin netleşmesi</li>
                                     <li>Bir sonraki adım için somut öneri</li>
                                 </ul>
-                                <a class="btn btn--ink btn--sm" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/905000000000" target="_blank" rel="noopener">Randevu alın</a>
+                                <a class="btn btn--ink btn--sm" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener">Randevu alın</a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="program program--featured" data-reveal>
+                    <article class="program program--featured" id="prog-donusum" data-reveal>
                         <figure class="media program__media" data-media="rota-donusum">
                             <div class="media__fallback tone tone--2" aria-hidden="true"></div>
                             <img src="/media/rota-donusum-1200.webp" srcset="/media/rota-donusum-800.webp 800w, /media/rota-donusum-1200.webp 1200w" sizes="(max-width: 959px) 92vw, 33vw" width="1200" height="900" alt="Temsili görsel: dağ sırtı boyunca uzanan uzun bir patika" loading="lazy" decoding="async">
@@ -202,7 +218,7 @@
                             <p class="program__meta"><span>Ana program</span><span>8 hafta · 8 seans</span></p>
                             <h3>Dönüşüm Programı</h3>
                             <p>Değerleri netleştirmekten kişisel alışkanlık sistemine uzanan yapılandırılmış bir süreç. Seanslar arasında kısa görevler ve mesajla destek.</p>
-                            <p class="program__price">( FİYAT ) ₺</p>
+                            <p class="program__price">{{priceDonusum}} ₺</p>
                             <button class="program__toggle" type="button" aria-expanded="false"><span>Detaylar</span><i aria-hidden="true"></i></button>
                             <div class="program__panel" hidden>
                                 <ul>
@@ -211,12 +227,12 @@
                                     <li><b>5–6. hafta</b> Alışkanlık sistemi</li>
                                     <li><b>7–8. hafta</b> Süreklilik: kendi koçunuz olmak</li>
                                 </ul>
-                                <a class="btn btn--gold btn--sm" data-wa="Merhaba, 8 haftalık Dönüşüm Programı hakkında bilgi almak istiyorum." href="https://wa.me/905000000000" target="_blank" rel="noopener">Bilgi alın</a>
+                                <a class="btn btn--gold btn--sm" data-wa="Merhaba, 8 haftalık Dönüşüm Programı hakkında bilgi almak istiyorum." href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener">Bilgi alın</a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="program" data-reveal>
+                    <article class="program" id="prog-odak" data-reveal>
                         <figure class="media program__media" data-media="rota-odak">
                             <div class="media__fallback tone tone--3" aria-hidden="true"></div>
                             <img src="/media/rota-odak-1200.webp" srcset="/media/rota-odak-800.webp 800w, /media/rota-odak-1200.webp 1200w" sizes="(max-width: 959px) 92vw, 33vw" width="1200" height="900" alt="Temsili görsel: sakin bir dağ platosunda sabah ışığında tek taş yığını" loading="lazy" decoding="async">
@@ -226,7 +242,7 @@
                             <p class="program__meta"><span>Tek konu</span><span>1 seans · 75 dk</span></p>
                             <h3>Odak Seansı</h3>
                             <p>Belirli bir karar, tıkanıklık ya da geçiş dönemi için yoğunlaştırılmış bir görüşme. Netlikle ve somut bir eylem planıyla ayrılırsınız.</p>
-                            <p class="program__price">( FİYAT ) ₺</p>
+                            <p class="program__price">{{priceOdak}} ₺</p>
                             <button class="program__toggle" type="button" aria-expanded="false"><span>Detaylar</span><i aria-hidden="true"></i></button>
                             <div class="program__panel" hidden>
                                 <ul>
@@ -234,7 +250,7 @@
                                     <li>Seans sonrası yazılı özet ve plan</li>
                                     <li>Bir hafta sonra kısa takip mesajı</li>
                                 </ul>
-                                <a class="btn btn--ink btn--sm" data-wa="Merhaba, Odak Seansı hakkında bilgi almak istiyorum." href="https://wa.me/905000000000" target="_blank" rel="noopener">Bilgi alın</a>
+                                <a class="btn btn--ink btn--sm" data-wa="Merhaba, Odak Seansı hakkında bilgi almak istiyorum." href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener">Bilgi alın</a>
                             </div>
                         </div>
                     </article>
@@ -247,7 +263,7 @@
             <div class="container method">
                 <figure class="media method__media" data-media="yontem-tas" data-parallax>
                     <div class="media__fallback tone tone--night" aria-hidden="true"></div>
-                    <img src="/media/yontem-tas-1200.webp" width="1200" height="1500" alt="Temsili görsel: sisli bir sırtta üst üste dizilmiş taşlar" loading="lazy" decoding="async">
+                    <img src="/media/yontem-tas-1200.webp" width="1200" height="1500" alt="Temsili görsel: sisli bir sırtta üst üste dizilmiş dört taş" loading="lazy" decoding="async">
                     <figcaption class="media__caption">Temsili görsel</figcaption>
                 </figure>
                 <div class="method__text">
@@ -284,12 +300,25 @@
 
                 <div class="wheel">
                     <form class="wheel__form" id="wheel-form" data-reveal>
+                        <div class="wheel__sticky" aria-hidden="true">
+                            <span>Ort. <b id="wheel-sticky-avg">—</b></span>
+                            <span>Denge <b id="wheel-sticky-bal">—</b></span>
+                            <span>Odak: <em id="wheel-sticky-focus">—</em></span>
+                        </div>
                         <div class="wheel__sliders" id="wheel-sliders"></div>
                         <div class="wheel__actions">
                             <button type="button" class="btn btn--line btn--sm" id="wheel-reset">Sıfırla</button>
-                            <a class="btn btn--ink btn--sm" id="wheel-share" href="https://wa.me/905000000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>Sonucu koça gönderin</a>
+                            <a class="btn btn--ink btn--sm" id="wheel-share" href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>Sonucu koça gönderin</a>
                         </div>
-                        <p class="fineprint">Puanlarınız yalnızca bu cihazda saklanır; hiçbir sunucuya gönderilmez.</p>
+                        <div class="wheel__tools">
+                            <button type="button" class="text-btn" id="wheel-snapshot">Bugünü kaydet</button>
+                            <button type="button" class="text-btn" id="wheel-download">PNG olarak indir</button>
+                            <span class="wheel__snap-meta" id="wheel-snap-meta" hidden>
+                                <span id="wheel-snap-date"></span>
+                                <button type="button" class="text-btn" id="wheel-snap-clear">Karşılaştırmayı sil</button>
+                            </span>
+                        </div>
+                        <p class="fineprint">Puanlarınız ve kayıtlarınız yalnızca bu cihazda saklanır; hiçbir sunucuya gönderilmez.</p>
                     </form>
                     <div class="wheel__panel" data-reveal>
                         <div class="wheel__frame">
@@ -301,6 +330,13 @@
                             <div><b id="wheel-focus">—</b><span>Odak alanı</span></div>
                         </div>
                         <p class="wheel__insight" id="wheel-insight" aria-live="polite">—</p>
+                        <div class="wheel__rec" id="wheel-rec">
+                            <p class="wheel__rec-label">Önerilen başlangıç</p>
+                            <p class="wheel__rec-text" id="wheel-rec-text">—</p>
+                            <div class="wheel__rec-actions">
+                                <a class="wheel__rec-link" id="wheel-rec-jump" href="#prog-kesif">Programa göz atın →</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -317,7 +353,7 @@
                 <header class="section__head">
                     <p class="kicker kicker--light">Ara — Nefes</p>
                     <h2 id="nefes-title" class="split">Bir nefeslik <em>ara</em></h2>
-                    <p class="section__desc" data-reveal>Yavaş ve düzenli nefes, sinir sistemini sakinleştirmenin en erişilebilir yoludur. Bir ritim seçin ve ışığın genişleyip daralmasını izleyin. İki dakika yeter.</p>
+                    <p class="section__desc" data-reveal>Yavaş ve düzenli nefes, sinir sistemini sakinleştirmenin en erişilebilir yoludur. Bir ritim ve süre seçin; ışığın genişleyip daralmasını izleyin.</p>
                 </header>
 
                 <div class="breath" data-reveal>
@@ -325,6 +361,11 @@
                         <button type="button" class="breath__mode is-active" data-mode="kutu" role="radio" aria-checked="true">Kutu<small>4 · 4 · 4 · 4</small></button>
                         <button type="button" class="breath__mode" data-mode="rahat" role="radio" aria-checked="false">Rahatlama<small>4 · 7 · 8</small></button>
                         <button type="button" class="breath__mode" data-mode="uyum" role="radio" aria-checked="false">Uyum<small>5.5 · 5.5</small></button>
+                    </div>
+                    <div class="breath__durations" role="radiogroup" aria-label="Alıştırma süresi">
+                        <button type="button" class="breath__dur is-active" data-duration="120" role="radio" aria-checked="true">2 dk</button>
+                        <button type="button" class="breath__dur" data-duration="240" role="radio" aria-checked="false">4 dk</button>
+                        <button type="button" class="breath__dur" data-duration="0" role="radio" aria-checked="false">Süresiz</button>
                     </div>
                     <div class="breath__stage">
                         <svg class="breath__ring" viewBox="0 0 320 320" aria-hidden="true">
@@ -340,7 +381,10 @@
                     <div class="breath__controls">
                         <button type="button" class="btn btn--gold" id="breath-toggle">Başla</button>
                         <label class="switch"><input type="checkbox" id="breath-voice"><span>Sesli rehber</span></label>
-                        <span class="breath__cycles" id="breath-cycles">0 döngü</span>
+                        <span class="breath__meta">
+                            <span class="breath__timer" id="breath-timer">02:00</span>
+                            <span class="breath__cycles" id="breath-cycles">0 döngü</span>
+                        </span>
                     </div>
                     <p class="fineprint">Baş dönmesi hissederseniz durun ve normal nefesinize dönün. Bu alıştırma tıbbi bir tedavinin yerini tutmaz.</p>
                 </div>
@@ -352,22 +396,44 @@
             <div class="container about">
                 <figure class="media about__portrait" data-media="koc-portre">
                     <!-- PORTRE: gerçek fotoğraf /public/media/koc-portre-1200.webp (4:5). Koç asla AI ile üretilmez. -->
-                    <div class="media__fallback monogram" aria-hidden="true"><span>( KOÇ ADI )</span><small>Gerçek portre</small></div>
-                    <img src="/media/koc-portre-1200.webp" width="1200" height="1500" alt="( KOÇ ADI ), yaşam koçu" loading="lazy" decoding="async">
+                    <div class="media__fallback monogram" aria-hidden="true"><span>{{coach}}</span><small>Gerçek portre</small></div>
+                    <img src="/media/koc-portre-1200.webp" width="1200" height="1500" alt="{{coach}}, yaşam koçu" loading="lazy" decoding="async">
                 </figure>
                 <div class="about__text">
                     <header class="section__head">
                         <p class="kicker">IV — Hakkında</p>
-                        <h2 id="hakkinda-title" class="split">( KOÇ ADI )</h2>
+                        <h2 id="hakkinda-title" class="split">{{coach}}</h2>
                     </header>
                     <blockquote class="about__quote" data-reveal>“Kimseyi değiştirmeyi vaat etmiyorum. Kendi cevaplarınızı duyabileceğiniz sessiz bir alan açıyorum.”</blockquote>
                     <p data-reveal>( ÖZGEÇMİŞ — Koçun kısa biyografisi buraya gelecek: eğitim geçmişi, koçluk eğitimi ve sertifikaları, kaç yıldır çalıştığı, hangi alanlarda uzmanlaştığı ve bu işe nasıl başladığı. İki kısa paragraf yeterli. )</p>
                     <p data-reveal>Çalışmalarımda Stoa felsefesinin pratik alıştırmalarını, bilişsel davranışçı yaklaşımın araçlarını ve koçluğun soru sorma sanatını bir araya getiriyorum. Amacım, sürecin sonunda bana ihtiyaç duymamanız.</p>
                     <dl class="creds" data-reveal>
-                        <div><dt>Sertifika</dt><dd>( SERTİFİKA ) · ( Kurum )</dd></div>
-                        <div><dt>Eğitim</dt><dd>( Bölüm · Üniversite )</dd></div>
-                        <div><dt>Deneyim</dt><dd>( X yıl · Y+ danışan )</dd></div>
+                        <div><dt>Sertifika</dt><dd>{{certificate}} · {{certificateOrg}}</dd></div>
+                        <div><dt>Eğitim</dt><dd>{{education}}</dd></div>
+                        <div><dt>Deneyim</dt><dd>{{experience}}</dd></div>
                     </dl>
+                </div>
+            </div>
+
+            <!-- DANIŞAN SESLERİ: yayın öncesi gerçek danışan izniyle alınan 3 kısa notla değiştirin -->
+            <div class="container voices">
+                <div class="voices__head" data-reveal>
+                    <p class="kicker">Danışan notları</p>
+                    <span class="voices__note">( ÖRNEK DANIŞAN ) — yayın öncesi gerçek izne dayalı alıntılarla güncellenecek</span>
+                </div>
+                <div class="voices__grid">
+                    <figure class="voice" data-reveal>
+                        <blockquote>“Bana ne yapmam gerektiğini söylemedi; iki yıldır ertelediğim soruyu kendimin duyabileceği kadar sakin bir yere koydu.”</blockquote>
+                        <figcaption><strong>E. K. · Mimar</strong><span>8 Haftalık Dönüşüm Programı</span></figcaption>
+                    </figure>
+                    <figure class="voice" data-reveal>
+                        <blockquote>“Tek bir odak seansından elimde kafamdaki sisin dağıldığı bir sayfalık net planla çıktım. Acele etmeden ama kararlı ilerledim.”</blockquote>
+                        <figcaption><strong>M. T. · Ürün Yöneticisi</strong><span>Odak Seansı</span></figcaption>
+                    </figure>
+                    <figure class="voice" data-reveal>
+                        <blockquote>“Büyük motivasyon cümleleri değil, gerçekten sürdürülebilir küçük rutinler kurduk. Süreç bittiğinde kendi ritmim yerindeydi.”</blockquote>
+                        <figcaption><strong>S. A. · Akademisyen</strong><span>8 Haftalık Dönüşüm Programı</span></figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
@@ -381,7 +447,7 @@
                 </header>
 
                 <ol class="steps">
-                    <li data-reveal><span class="steps__n">01</span><h3>Yazın</h3><p>WhatsApp'tan kısaca kendinizi ve neden yazdığınızı anlatın.</p></li>
+                    <li data-reveal><span class="steps__n">01</span><h3>Yazın</h3><p>WhatsApp'tan ya da e-postayla kısaca kendinizi ve neden yazdığınızı anlatın.</p></li>
                     <li data-reveal><span class="steps__n">02</span><h3>Keşif</h3><p>30 dakikalık ücretsiz görüşmede yaşam çarkınıza birlikte bakalım.</p></li>
                     <li data-reveal><span class="steps__n">03</span><h3>Plan</h3><p>Size uygun programı ve görüşme ritmini birlikte belirleyelim.</p></li>
                     <li data-reveal><span class="steps__n">04</span><h3>Süreç</h3><p>Haftalık seanslar, küçük görevler ve yol boyunca mesajla destek.</p></li>
@@ -392,18 +458,67 @@
                     <table>
                         <thead><tr><th scope="col">Program</th><th scope="col">Başlangıç</th><th scope="col">Gün · saat</th><th scope="col">Durum</th></tr></thead>
                         <tbody>
-                            <tr><td>Dönüşüm Programı · 8 hafta</td><td>( TARİH )</td><td>( Gün · Saat )</td><td><span class="tag tag--open">Kayıt açık</span></td></tr>
-                            <tr><td>Dönüşüm Programı · 8 hafta</td><td>( TARİH )</td><td>( Gün · Saat )</td><td><span class="tag">Az yer kaldı</span></td></tr>
-                            <tr><td>Odak Seansı</td><td>Her hafta</td><td>Esnek</td><td><span class="tag tag--open">Uygun</span></td></tr>
+                            {{scheduleRows}}
                         </tbody>
                     </table>
-                    <a class="btn btn--ink" data-wa="Merhaba, yakın başlangıç tarihleri hakkında bilgi almak istiyorum." href="https://wa.me/905000000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>WhatsApp'tan yazın</a>
+                    <div class="topics">
+                        <p class="topics__label">Konunuzu seçebilirsiniz (mesajı sizin için hazırlar)</p>
+                        <div class="topics__list" role="group" aria-label="Görüşme konusu">
+                            <button type="button" class="topic-chip" aria-pressed="false" data-topic="kariyer ve yön değişikliği">Kariyer ve yön</button>
+                            <button type="button" class="topic-chip" aria-pressed="false" data-topic="alışkanlık ve odak düzeni">Alışkanlık ve odak</button>
+                            <button type="button" class="topic-chip" aria-pressed="false" data-topic="önemli bir karar süreci">Önemli bir karar</button>
+                            <button type="button" class="topic-chip" aria-pressed="false" data-topic="genel yaşam dengesi">Genel denge</button>
+                        </div>
+                    </div>
+                    <div class="schedule__actions">
+                        <a class="btn btn--ink" id="schedule-wa" data-wa="Merhaba, yakın başlangıç tarihleri hakkında bilgi almak istiyorum." href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>WhatsApp'tan yazın</a>
+                        <a class="btn btn--line" id="schedule-calendar" data-calendar target="_blank" rel="noopener" hidden>Takvimden saat seçin</a>
+                        <a class="schedule__alt" id="schedule-email" data-email href="mailto:{{email}}">veya e-posta ile yazın: {{email}}</a>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- ============ NOTLAR ============ -->
+        <section class="section" id="notlar" aria-labelledby="notlar-title">
+            <div class="container">
+                <header class="section__head">
+                    <p class="kicker">VI — Notlar</p>
+                    <h2 id="notlar-title" class="split">Yola çıkmadan önce <em>üç kısa yazı</em></h2>
+                    <p class="section__desc" data-reveal>Koçluğun sınırları, yaşam çarkının okunması ve alışkanlık bilimi üzerine acele etmeden yazılmış üç kısa deneme.</p>
+                </header>
+                <div class="notes-grid">
+                    <a class="note-card" href="/notlar.html#kocluk-ve-terapi" data-reveal>
+                        <div>
+                            <p class="note-card__meta"><span>01 · Etik ve sınır</span><span>3 dk</span></p>
+                            <h3>Koçluk ile terapi arasındaki sınır: ne zaman hangisi?</h3>
+                            <p>İki yaklaşımın ayrıldığı yerler, birlikte çalışabildiği durumlar ve iyi bir koçun etik sorumluluğu.</p>
+                        </div>
+                        <span class="note-card__cta">Yazıyı oku →</span>
+                    </a>
+                    <a class="note-card" href="/notlar.html#yasam-carki-nasil-okunur" data-reveal>
+                        <div>
+                            <p class="note-card__meta"><span>02 · Öz değerlendirme</span><span>3 dk</span></p>
+                            <h3>Yaşam çarkı bir karne değildir: sekiz alana dürüstçe bakmak</h3>
+                            <p>Ortalama yerine dengeye bakmak ve bütün hayatı hareket ettiren tek kaldıraç alanını bulmak.</p>
+                        </div>
+                        <span class="note-card__cta">Yazıyı oku →</span>
+                    </a>
+                    <a class="note-card" href="/notlar.html#aliskanlik-sistemi" data-reveal>
+                        <div>
+                            <p class="note-card__meta"><span>03 · Alışkanlık bilimi</span><span>4 dk</span></p>
+                            <h3>İrade yorulur, sistem yorulmaz: 66 gün araştırması ne söyler?</h3>
+                            <p>21 gün efsanesi yerine gerçek davranış verileri, düşük sürtünme ve yorgun günlerde de işleyen minimumlar.</p>
+                        </div>
+                        <span class="note-card__cta">Yazıyı oku →</span>
+                    </a>
+                </div>
+                <p class="notes-more" data-reveal><a class="btn btn--line btn--sm" href="/notlar.html">Tüm yazıları okuyun →</a></p>
+            </div>
+        </section>
+
         <!-- ============ SSS ============ -->
-        <section class="section" id="sss" aria-labelledby="sss-title">
+        <section class="section on-stone" id="sss" aria-labelledby="sss-title">
             <div class="container narrow">
                 <header class="section__head">
                     <p class="kicker">Sık sorulan sorular</p>
@@ -412,7 +527,7 @@
                 <div class="faq">
                     <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Koçluk ile terapi arasındaki fark nedir?<i aria-hidden="true"></i></button><div class="faq__a" hidden><p>Terapi, ruh sağlığı sorunlarının tanı ve tedavisiyle ilgilenir ve lisanslı uzmanlar tarafından yapılır. Koçluk ise işlevsel durumdaki bir kişinin bugünden geleceğe doğru hedeflerini netleştirmesine ve harekete geçmesine eşlik eder. Depresyon, yoğun kaygı ya da travma gibi durumlarda sizi bir psikolog veya psikiyatriste yönlendiririm.</p></div></div>
                     <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Keşif görüşmesi gerçekten ücretsiz mi?<i aria-hidden="true"></i></button><div class="faq__a" hidden><p>Evet. 30 dakikalık ilk görüşme karşılıklı tanışma içindir. Devam etme zorunluluğu yoktur; birlikte çalışmanın size uygun olup olmadığına beraber karar veririz.</p></div></div>
-                    <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Seanslar nasıl yapılıyor?<i aria-hidden="true"></i></button><div class="faq__a" hidden><p>Seanslar çevrim içi görüntülü görüşmeyle yapılır; Türkiye'nin ve dünyanın her yerinden katılabilirsiniz. ( ŞEHİR )'de yüz yüze görüşme de mümkündür.</p></div></div>
+                    <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Seanslar nasıl yapılıyor?<i aria-hidden="true"></i></button><div class="faq__a" hidden><p>Seanslar çevrim içi görüntülü görüşmeyle yapılır; Türkiye'nin ve dünyanın her yerinden katılabilirsiniz. {{city}}'de yüz yüze görüşme de mümkündür.</p></div></div>
                     <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Sonuç almak ne kadar sürer?<i aria-hidden="true"></i></button><div class="faq__a" hidden><p>İlk netlik çoğu zaman birkaç seansta gelir. Kalıcı davranış değişikliği ise zaman ister: 2009'da yayımlanan bir araştırmada yeni bir davranışın otomatikleşmesi kişiden kişiye 18 ile 254 gün arasında sürdü, ortanca süre 66 gündü. Bu yüzden ana program sekiz hafta sürer.</p></div></div>
                     <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Paylaştıklarım gizli kalır mı?<i aria-hidden="true"></i></button><div class="faq__a" hidden><p>Evet. Görüşmelerde konuşulan her şey gizlidir ve izniniz olmadan hiçbir üçüncü kişiyle paylaşılmaz. Sitedeki yaşam çarkı verileri de yalnızca sizin cihazınızda tutulur.</p></div></div>
                     <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Ödeme ve iptal koşulları nelerdir?<i aria-hidden="true"></i></button><div class="faq__a" hidden><p>( Ödeme yöntemleri, taksit imkânı ve seans erteleme koşulları buraya. Örneğin: seanstan 24 saat öncesine kadar ücretsiz erteleme. )</p></div></div>
@@ -435,7 +550,7 @@
                 <h2 id="davet-title" class="split">Bin millik yolculuk,<br><em>tek bir adımla</em> başlar.</h2>
                 <p class="finale__cite" data-reveal>Lao Tzu, <cite>Tao Te Ching</cite>, 64</p>
                 <p class="finale__lede" data-reveal>İlk adımınız otuz dakikalık, ücretsiz bir sohbet olabilir.</p>
-                <div data-reveal><a class="btn btn--gold btn--lg" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/905000000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>Keşif görüşmesi planlayın</a></div>
+                <div data-reveal><a class="btn btn--gold btn--lg" data-wa="Merhaba, ücretsiz keşif görüşmesi için randevu almak istiyorum." href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#sym-wa"/></svg>Keşif görüşmesi planlayın</a></div>
             </div>
         </section>
     </main>
@@ -444,24 +559,25 @@
         <div class="container footer__grid">
             <div class="footer__brand">
                 <svg class="brand__mark" aria-hidden="true"><use href="#sym-mark"/></svg>
-                <div><b>( MARKA ADI )</b><span>Kişisel gelişim ve yaşam koçluğu</span></div>
+                <div><b>{{brand}}</b><span>Kişisel gelişim ve yaşam koçluğu</span></div>
             </div>
             <nav class="footer__nav" aria-label="Alt gezinme">
                 <a href="#programlar">Programlar</a>
                 <a href="#yontem">Yöntem</a>
                 <a href="#cark">Yaşam Çarkı</a>
                 <a href="#nefes">Nefes</a>
-                <a href="#" target="_blank" rel="noopener">Instagram</a>
+                <a href="/notlar.html">Notlar</a>
+                <a href="{{instagram}}" target="_blank" rel="noopener">Instagram</a>
                 <a href="/kvkk.html">KVKK</a>
             </nav>
         </div>
         <div class="container footer__base">
-            <span>© <span data-year>2026</span> ( MARKA ADI ). Tüm hakları saklıdır.</span>
+            <span>© <span data-year>2026</span> {{brand}}. Tüm hakları saklıdır.</span>
             <span>Koçluk; psikoterapi, psikolojik danışmanlık veya tıbbi tedavinin yerini tutmaz. Sitedeki manzara görselleri temsilidir.</span>
         </div>
     </footer>
 
-    <a class="wa-float" data-wa="Merhaba, koçluk hakkında bilgi almak istiyorum." href="https://wa.me/905000000000" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg aria-hidden="true"><use href="#sym-wa"/></svg></a>
+    <a class="wa-float" data-wa="Merhaba, koçluk hakkında bilgi almak istiyorum." href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg aria-hidden="true"><use href="#sym-wa"/></svg></a>
 
     <script type="module" src="/src/js/main.js"></script>
 </body>
