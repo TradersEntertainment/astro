@@ -1,0 +1,80 @@
+/* ============================================================
+   Hero — şafaktan önce. Katmanlar (arkadan öne):
+   gökyüzü · yıldızlar · ay · ufuk ışığı · sırtlar(0–2) · patika · sırtlar(3–4) · tırmanıcı · sis · içerik
+   --dawn (0..1): kaydırmayla gökyüzü aydınlanır (dolly.js)
+   ============================================================ */
+.hero {
+    --dawn: 0;
+    --ridge-drop: 34%;
+    position: relative; height: 100svh; min-height: 640px; overflow: hidden; isolation: isolate;
+    background: var(--night-3); color: #fff;
+}
+@media (max-width: 899px) { .hero { --ridge-drop: 44%; min-height: 600px; } }
+@media (max-height: 700px) and (min-width: 900px) { .hero { --ridge-drop: 40%; } }
+
+.sky, .sky > * { position: absolute; inset: 0; }
+.sky__grad {
+    background:
+        radial-gradient(120% 60% at 50% 100%, rgba(229, 156, 134, calc(.25 + var(--dawn) * .55)) 0%, transparent 60%),
+        linear-gradient(180deg, var(--night-3) 0%, var(--night-2) 30%, var(--dusk) 72%, #4a3a6b 100%);
+}
+.sky__grad::after { /* şafak katmanı */
+    content: ""; position: absolute; inset: 0; opacity: var(--dawn);
+    background: linear-gradient(180deg, #1b2048 0%, #4b3f78 38%, #b8798a 70%, #f2b48a 100%);
+}
+.stars { width: 100%; height: 100%; opacity: calc(1 - var(--dawn) * .85); }
+.moon {
+    inset: auto; top: 16%; right: 14%; width: 46px; height: 46px; border-radius: 50%;
+    box-shadow: inset -10px 4px 0 0 #f3efe1; filter: drop-shadow(0 0 14px rgba(243, 239, 225, .45));
+    opacity: calc(.9 - var(--dawn) * .7);
+}
+.horizon { inset: auto 0 0; height: 70%; background: radial-gradient(50% 60% at 51% 78%, rgba(242, 180, 90, calc(.12 + var(--dawn) * .4)), transparent 70%); }
+
+.ridges { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; transform: translateY(var(--ridge-drop)); overflow: visible; }
+.ridge path { transition: fill .6s; }
+.ridge--0 .ridge__rise > path:first-child { fill: #3b3f70; }
+.ridge--1 path { fill: #2d3163; }
+.ridge--2 path { fill: #222752; }
+.ridge--3 path { fill: #171b3c; }
+.ridge--4 path { fill: #0c1029; }
+.ridge__face { fill: url(#g-face); mix-blend-mode: screen; }
+.trail { fill: none; stroke: var(--sun); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 3 9; opacity: .85; filter: drop-shadow(0 0 4px rgba(242, 180, 90, .6)); }
+.climber__dot { fill: #fff6df; }
+.flag line { stroke: #f3efe1; stroke-width: 2; }
+.flag__cloth { fill: var(--ember); }
+.flag { opacity: 0; }
+
+.mist { position: absolute; left: -20%; right: -20%; height: 34%; pointer-events: none; filter: blur(18px); opacity: .55; }
+.mist--a { bottom: 18%; background: radial-gradient(40% 50% at 30% 50%, rgba(206, 200, 240, .35), transparent 70%), radial-gradient(35% 45% at 75% 60%, rgba(206, 200, 240, .25), transparent 70%); animation: drift 38s linear infinite alternate; }
+.mist--b { bottom: 2%; background: radial-gradient(45% 50% at 60% 50%, rgba(160, 156, 210, .35), transparent 70%), radial-gradient(30% 40% at 15% 40%, rgba(160, 156, 210, .3), transparent 70%); animation: drift 52s linear infinite alternate-reverse; }
+@keyframes drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+
+.breath-ring { position: absolute; left: 50%; top: 44%; width: 22vmin; height: 22vmin; translate: -50% -50%; pointer-events: none; opacity: 0; }
+.breath-ring span { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 239, 204, .55); box-shadow: 0 0 60px rgba(242, 180, 90, .35), inset 0 0 40px rgba(242, 180, 90, .25); }
+
+.hero__inner {
+    position: relative; z-index: 4; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    text-align: center; padding: calc(var(--masthead-h) + clamp(1.5rem, 6vh, 4.5rem)) var(--pad-x) 0;
+}
+.hero__tag { margin-bottom: 1.4rem; }
+.hero h1 { font-size: var(--step-4); line-height: .98; max-width: 14ch; text-shadow: 0 2px 30px rgba(7, 10, 24, .5); }
+.hero h1 em { color: var(--sun-2); }
+.hero h1 .char { display: inline-block; }
+.hero__lede { margin-top: 1.4rem; max-width: 56ch; color: rgba(236, 234, 250, .82); font-size: var(--step-0); text-shadow: 0 1px 16px rgba(7, 10, 24, .7); }
+.hero__ctas { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.hero__hint { position: absolute; z-index: 4; left: 50%; bottom: 22px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 700; color: rgba(255, 255, 255, .6); }
+.hero__hint i { width: 1px; height: 34px; background: linear-gradient(rgba(255, 255, 255, .7), transparent); }
+.replay { position: absolute; z-index: 5; right: clamp(14px, 2vw, 28px); bottom: 22px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); opacity: 0; pointer-events: none; transition: opacity .4s, color .2s; }
+.replay svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.replay:hover { color: #fff; }
+.hero.is-done .replay { opacity: 1; pointer-events: auto; }
+@media (max-width: 899px) { .replay { bottom: 90px; } }
+@media (max-width: 560px) {
+    .hero__lede { font-size: .95rem; }
+    .hero__ctas { flex-direction: column; width: 100%; max-width: 320px; }
+}
+@media (max-height: 760px) and (min-width: 900px) { .hero__lede { display: none; } }
+
+/* JS yok / hareket azaltılmış: her şey yerinde, sabit */
+html[data-motion="reduced"] .flag, html.no-js .flag { opacity: 1; }
+html[data-motion="reduced"] .climber, html.no-js .climber { display: none; }

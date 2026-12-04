@@ -1,0 +1,67 @@
+/* ============================================================
+   Tokens — "Şafak Tırmanışı" tasarım dili
+   Gece laciverti → şafak gülü → gün ışığı. Güneş (amber) = eylem.
+   Yosun = büyüme, taş = zemin.
+   ============================================================ */
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/serif-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/serif-400-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/serif-400i.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/serif-400i-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope Variable"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/manrope-var.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope Variable"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/manrope-var-ext.woff2") format("woff2-variations"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* Yedek font metrikleri: font gelene kadar kayma (CLS) olmasın */
+@font-face { font-family: "Serif Fallback"; src: local("Georgia"), local("Times New Roman"); size-adjust: 92%; ascent-override: 98%; descent-override: 26%; }
+@font-face { font-family: "Manrope Fallback"; src: local("Arial"), local("Helvetica Neue"); size-adjust: 103%; ascent-override: 102%; descent-override: 29%; }
+
+:root {
+    --day: #f6f1e8;
+    --day-2: #efe7d9;
+    --paper: #fffcf6;
+    --ink: #181d2e;
+    --ink-2: #4a5065;
+    --ink-3: #848a9c;
+    --rule: rgba(24, 29, 46, 0.13);
+    --rule-soft: rgba(24, 29, 46, 0.06);
+
+    --night: #121834;
+    --night-2: #0b1024;
+    --night-3: #070a18;
+    --dusk: #2b2853;
+    --dusk-2: #4a3a6b;
+    --rose: #e59c86;
+    --rose-2: #f3c3ae;
+    --sun: #f2b45a;
+    --sun-2: #ffd58e;
+    --sun-3: #ffefcc;
+    --ember: #e07a45;
+    --ember-2: #c85f2c;
+    --moss: #4e6b58;
+    --moss-2: #7f9a83;
+    --stone: #b9b2a4;
+    --snow: #dfe3f7;
+
+    --night-text: rgba(240, 238, 250, 0.92);
+    --night-text-2: rgba(222, 220, 240, 0.66);
+    --night-rule: rgba(222, 220, 240, 0.14);
+    --focus: #ffd58e;
+
+    --font-display: "Instrument Serif", "Serif Fallback", Georgia, serif;
+    --font-body: "Manrope Variable", "Manrope Fallback", "Helvetica Neue", Arial, sans-serif;
+
+    --step--2: clamp(0.72rem, 0.70rem + 0.10vw, 0.78rem);
+    --step--1: clamp(0.86rem, 0.84rem + 0.15vw, 0.94rem);
+    --step-0: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
+    --step-1: clamp(1.25rem, 1.12rem + 0.6vw, 1.5rem);
+    --step-2: clamp(1.6rem, 1.35rem + 1.1vw, 2.2rem);
+    --step-3: clamp(2.3rem, 1.75rem + 2.4vw, 3.6rem);
+    --step-4: clamp(3rem, 1.9rem + 4.8vw, 6.2rem);
+
+    --section-y: clamp(5rem, 10vw, 9rem);
+    --pad-x: clamp(1.25rem, 5vw, 3rem);
+    --masthead-h: 72px;
+    --r-1: 10px; --r-2: 18px; --r-3: 28px;
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
