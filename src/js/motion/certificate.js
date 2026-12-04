@@ -10,7 +10,7 @@ export const certificate = {
         const rosette = sec.querySelector('.cert .rosette');
         const portrait = sec.querySelector('.tutor__portrait .media');
         if (rect) gsap.set(rect, { drawSVG: '0%' });
-        if (rosette) gsap.set(rosette, { scale: 0, rotation: -30, transformOrigin: '50% 50%' });
+        if (rosette) gsap.set(rosette, { scale: 0.85, rotation: -12, transformOrigin: '50% 50%' });
         if (cert) {
             const tl = gsap.timeline({ scrollTrigger: { trigger: cert, start: 'top 92%', once: true } });
             if (rect) tl.to(rect, { drawSVG: '0% 100%', duration: 1.2, ease: 'power2.inOut', onComplete: () => gsap.set(rect, { clearProps: 'strokeDasharray,strokeDashoffset' }) }, 0);

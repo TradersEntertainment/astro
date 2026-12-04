@@ -1,6 +1,14 @@
 /* Reklam landing'i — menüsüz, keskin tek CTA */
 .landing .hero { min-height: 92svh; }
 .landing .hero__inner { padding-top: clamp(3rem, 8vh, 5rem); }
+.trial-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.6rem; }
+.trial-flow__step {
+    background: var(--stage-2); border: 1px solid var(--rule); border-top: 2px solid var(--ink);
+    border-radius: var(--r-2); padding: 1.15rem 1.25rem; display: grid; gap: 0.35rem; align-content: start;
+}
+.trial-flow__step span { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--spot); line-height: 1; }
+.trial-flow__step strong { font-size: 1rem; color: var(--ink); }
+.trial-flow__step p { font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; }
 .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .trust__item {
     background: var(--paper); border: 1px solid var(--rule); border-left: 2px solid var(--spot);
@@ -15,4 +23,4 @@
     aspect-ratio: 4 / 5;
     box-shadow: 12px 12px 0 var(--stage-2), 12px 12px 0 1px var(--rule), 0 0 0 1px var(--rule);
 }
-@media (max-width: 899px) { .trust { grid-template-columns: 1fr; } }
+@media (max-width: 899px) { .trial-flow, .trust { grid-template-columns: 1fr; } }
