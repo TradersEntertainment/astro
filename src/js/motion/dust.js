@@ -45,7 +45,7 @@ export const dust = {
                 const lit = Math.max(0, 1 - Math.hypot(p.x - sx, p.y - sy) / R);
                 g.beginPath();
                 g.arc(p.x, p.y, p.r * (0.8 + 0.5 * lit), 0, Math.PI * 2);
-                g.fillStyle = `rgba(255,230,180,${(p.a * (0.25 + 0.75 * lit)).toFixed(3)})`;
+                g.fillStyle = `rgba(226,236,255,${(p.a * (0.22 + 0.72 * lit)).toFixed(3)})`;
                 g.fill();
             }
             raf = requestAnimationFrame(step);

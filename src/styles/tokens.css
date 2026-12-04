@@ -1,31 +1,35 @@
 /* ============================================================
-   Tokens — "Tiyatro Gecesi" tasarım dili
-   Lacivert kurumsal zemin · bordo yalnız perde ve birincil buton
-   amber = ışık · pirinç = yapısal vurgu
+   Tokens — Modern Keskin Sahne Tasarım Dili
+   Saf galeri beyazı · derin gece obsidyeni · keskin yakut kırmızısı · elektrik indigo
+   Sıfır kahverengi · sıfır sarı/hardal · sıfır mat gri
    ============================================================ */
 :root {
-    --stage: #f8f3ea;
-    --stage-2: #efe6d6;
-    --paper: #fffcf6;
-    --ink: #241d18;
-    --ink-2: #574b42;
-    --ink-3: #8b7d72;
-    --rule: rgba(36, 29, 24, 0.14);
-    --rule-soft: rgba(36, 29, 24, 0.07);
-    --curtain: #7f1f2e;
-    --curtain-2: #5a1520;
-    --curtain-3: #3d0e17;
-    --brass: #b6893b;
-    --brass-2: #d8b36a;
-    --spot: #e9a83f;
-    --spot-2: #f4c979;
-    --spot-glow: rgba(255, 214, 140, 0.55);
-    --night: #1b2540;
-    --night-2: #111829;
-    --night-text: rgba(248, 243, 234, 0.9);
-    --night-text-2: rgba(248, 243, 234, 0.68);
-    --night-rule: rgba(248, 243, 234, 0.14);
-    --focus: #ffd27a;
+    --stage: #ffffff;
+    --stage-2: #f4f6fb;
+    --paper: #ffffff;
+    --ink: #0b1020;
+    --ink-2: #2d3752;
+    --ink-3: #5b6782;
+    --rule: rgba(11, 16, 32, 0.12);
+    --rule-soft: rgba(11, 16, 32, 0.06);
+
+    --curtain: #be123c;
+    --curtain-2: #881337;
+    --curtain-3: #3b0719;
+
+    --brass: #4f46e5;
+    --brass-2: #818cf8;
+
+    --spot: #e11d48;
+    --spot-2: #ff4d79;
+    --spot-glow: rgba(225, 29, 72, 0.42);
+
+    --night: #0c1226;
+    --night-2: #060914;
+    --night-text: #f8faff;
+    --night-text-2: rgba(226, 234, 252, 0.78);
+    --night-rule: rgba(226, 234, 252, 0.14);
+    --focus: #ff4d79;
 
     --font-display: "Fraunces", "Fraunces Fallback", Georgia, serif;
     --font-body: "Figtree Variable", "Figtree Fallback", "Helvetica Neue", Arial, sans-serif;
@@ -44,7 +48,8 @@
     --pad-x: clamp(1.25rem, 5vw, 3rem);
     --masthead-h: 68px;
 
-    --r-1: 8px; --r-2: 14px; --r-3: 22px;
+    /* Keskin, modern mimari köşeler */
+    --r-1: 2px; --r-2: 4px; --r-3: 6px;
 
     --z-stage: 0; --z-light: 1; --z-curtain: 5; --z-frame: 7; --z-content: 8; --z-overlight: 9;
     --z-masthead: 900; --z-ctabar: 920; --z-dialog: 1000;

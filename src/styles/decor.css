@@ -1,5 +1,5 @@
 /* ============================================================
-   Dekor — sahne, perde, proscenium, rampa ışıkları, spot, toz, final perdesi
+   Dekor — modern keskin sahne, kadife yakut perde, beyaz LED spot, final
    Tümü aria-hidden; yalnızca transform/opacity animasyonu.
    ============================================================ */
 
@@ -14,33 +14,33 @@
 .stage-bg__backdrop {
     position: absolute; inset: 0 0 34% 0;
     background:
-        repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0 14px, transparent 14px 72px, rgba(255,255,255,0.025) 72px 86px, transparent 86px 140px),
-        linear-gradient(180deg, #0d1322 0%, var(--night) 55%, #232f4f 100%);
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0 14px, transparent 14px 72px, rgba(255,255,255,0.025) 72px 86px, transparent 86px 140px),
+        linear-gradient(180deg, #050812 0%, var(--night) 58%, #161f3d 100%);
 }
 .stage-bg__floor {
     position: absolute; left: -10%; right: -10%; bottom: 0; height: 36%;
     background:
-        linear-gradient(180deg, rgba(0,0,0,0.55), transparent 35%, rgba(0,0,0,0.35) 100%),
-        repeating-linear-gradient(90deg, #3a2a1e 0 118px, #46332a 118px 122px, #3f2e22 122px 240px, #2f2118 240px 244px),
-        #3a2a1e;
+        linear-gradient(180deg, rgba(6, 9, 20, 0.72), transparent 38%, rgba(6, 9, 20, 0.55) 100%),
+        repeating-linear-gradient(90deg, #0b1022 0 118px, #131c38 118px 120px, #0d1328 120px 240px, #070b18 240px 242px),
+        #0b1022;
     transform-origin: 50% 100%;
 }
 .stage-bg__floor::before {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse 42% 60% at 50% 38%, rgba(255, 214, 140, 0.32), transparent 70%);
+    background: radial-gradient(ellipse 44% 62% at 50% 38%, rgba(226, 236, 255, 0.22), rgba(79, 70, 229, 0.08) 52%, transparent 72%);
 }
-.stage-bg .media--hero { position: absolute; inset: 0; border-radius: 0; background: transparent; opacity: 0.88; }
+.stage-bg .media--hero { position: absolute; inset: 0; border-radius: 0; background: transparent; opacity: 0.82; }
 .stage-bg .media--hero .media__fallback { background: transparent; }
 .stage-bg .media--hero .media__caption { display: none; }
 
-/* ---------- Proscenium ---------- */
+/* ---------- Mimari Sahne Çerçevesi (Proscenium) ---------- */
 .frame { position: absolute; z-index: var(--z-frame); pointer-events: none; }
-.frame__top { top: 0; left: 0; right: 0; height: 64px; background: linear-gradient(180deg, #2a1c12 0%, #4a3320 45%, #2a1c12 100%); box-shadow: 0 2px 0 var(--brass), 0 14px 30px rgba(0,0,0,0.45); }
-.frame__top::before, .frame__top::after { content: ""; position: absolute; bottom: -10px; width: 12px; height: 12px; background: var(--brass); }
-.frame__top::before { left: 42px; } .frame__top::after { right: 42px; }
-.frame__side { top: 0; bottom: 0; width: 48px; background: linear-gradient(90deg, #2a1c12, #4a3320 50%, #2a1c12); }
-.frame__side--l { left: 0; box-shadow: 2px 0 0 var(--brass); }
-.frame__side--r { right: 0; box-shadow: -2px 0 0 var(--brass); }
+.frame__top { top: 0; left: 0; right: 0; height: 58px; background: linear-gradient(180deg, #040710 0%, #0d1428 60%, #050813 100%); box-shadow: 0 1px 0 rgba(129, 140, 248, 0.35), 0 16px 34px rgba(0, 0, 0, 0.55); }
+.frame__top::before, .frame__top::after { content: ""; position: absolute; bottom: -5px; width: 8px; height: 8px; background: var(--spot); }
+.frame__top::before { left: 38px; } .frame__top::after { right: 38px; }
+.frame__side { top: 0; bottom: 0; width: 42px; background: linear-gradient(90deg, #040710, #0e162c 55%, #040710); }
+.frame__side--l { left: 0; box-shadow: 1px 0 0 rgba(129, 140, 248, 0.32); }
+.frame__side--r { right: 0; box-shadow: -1px 0 0 rgba(129, 140, 248, 0.32); }
 
 /* ---------- Perde ---------- */
 .curtain { position: absolute; inset: 0; z-index: var(--z-curtain); pointer-events: none; overflow: hidden; }
@@ -51,24 +51,22 @@
     position: absolute; inset: 0;
     background:
         radial-gradient(60% 30% at 50% 0%, rgba(255,255,255,0.08), transparent),
-        linear-gradient(180deg, rgba(0,0,0,0.28), transparent 22%, transparent 78%, rgba(0,0,0,0.38)),
+        linear-gradient(180deg, rgba(6, 9, 20, 0.38), transparent 22%, transparent 78%, rgba(6, 9, 20, 0.55)),
         repeating-linear-gradient(90deg, var(--curtain-3) 0 6px, var(--curtain-2) 6px 30px, var(--curtain) 30px 52px, var(--curtain-2) 52px 76px);
 }
 .curtain__leg--l .curtain__pleats { transform-origin: right center; }
 .curtain__leg--r .curtain__pleats { transform-origin: left center; }
 .curtain__shade { position: absolute; inset: 0; opacity: 0; }
-.curtain__leg--l .curtain__shade { background: linear-gradient(90deg, rgba(0,0,0,0.5), transparent 60%); }
-.curtain__leg--r .curtain__shade { background: linear-gradient(270deg, rgba(0,0,0,0.5), transparent 60%); }
-.curtain__edge { position: absolute; top: 0; bottom: 0; width: 9px; background: linear-gradient(90deg, var(--brass-2), var(--brass) 50%, var(--curtain-3)); }
+.curtain__leg--l .curtain__shade { background: linear-gradient(90deg, rgba(6, 9, 20, 0.58), transparent 60%); }
+.curtain__leg--r .curtain__shade { background: linear-gradient(270deg, rgba(6, 9, 20, 0.58), transparent 60%); }
+.curtain__edge { position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--spot-2), var(--brass-2) 65%, transparent); }
 .curtain__leg--l .curtain__edge { right: 0; }
-.curtain__leg--r .curtain__edge { left: 0; transform: scaleX(-1); }
-.curtain__valance { position: absolute; top: 0; left: 0; width: 100%; height: clamp(70px, 9vw, 132px); z-index: 2; }
+.curtain__leg--r .curtain__edge { left: 0; }
+.curtain__valance { position: absolute; top: 0; left: 0; width: 100%; height: clamp(64px, 8vw, 118px); z-index: 2; }
 .curtain__valance .valance-body { fill: var(--curtain-2); }
-.curtain__valance .valance-band { fill: var(--curtain-3); }
-.curtain__valance .valance-braid { fill: none; stroke: var(--brass); stroke-width: 2.5; }
-.curtain__valance .tassel { transform-box: fill-box; transform-origin: 50% 0; }
-.curtain__valance .tassel-head { fill: var(--brass-2); }
-.curtain__valance .tassel-thread { stroke: var(--brass); stroke-width: 2; stroke-linecap: round; }
+.curtain__valance .valance-band { fill: var(--night-2); }
+.curtain__valance .valance-braid { fill: none; stroke: var(--spot-2); stroke-width: 1.8; opacity: 0.75; }
+.curtain__valance .tassel { display: none; }
 
 /* Son durumlar: JS yok / azaltılmış hareket → perde açık, içerik hiç kapanmaz */
 html.no-js .hero .curtain__leg--l, html[data-motion="reduced"] .hero .curtain__leg--l { transform: translateX(-88%); }
@@ -81,26 +79,26 @@ html.no-js .hero .curtain__shade, html[data-motion="reduced"] .hero .curtain__sh
 }
 
 /* ---------- Rampa ışıkları ---------- */
-.foots { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; display: flex; justify-content: space-evenly; align-items: flex-end; z-index: var(--z-frame); pointer-events: none; }
-.lamp { position: relative; width: 18px; height: 10px; }
-.lamp__hood { position: absolute; inset: 0; border-radius: 9px 9px 0 0; background: linear-gradient(180deg, var(--brass-2), var(--brass)); box-shadow: 0 -1px 0 rgba(255,255,255,0.25) inset; }
-.lamp__glow { position: absolute; left: 50%; bottom: 0; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, var(--spot-glow), transparent 65%); transform: translate(-50%, 50%) scale(0.5); opacity: 0; }
+.foots { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; display: flex; justify-content: space-evenly; align-items: flex-end; z-index: var(--z-frame); pointer-events: none; }
+.lamp { position: relative; width: 20px; height: 6px; }
+.lamp__hood { position: absolute; inset: 0; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, var(--brass-2), #1e293b); box-shadow: 0 -1px 0 rgba(255,255,255,0.28) inset; }
+.lamp__glow { position: absolute; left: 50%; bottom: 0; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, rgba(225, 29, 72, 0.34), rgba(79, 70, 229, 0.14) 42%, transparent 65%); transform: translate(-50%, 50%) scale(0.5); opacity: 0; }
 @media (min-width: 900px) and (hover: hover) { .lamp__glow { mix-blend-mode: screen; } }
 @media (max-width: 899px) { .lamp:nth-child(n+6) { display: none; } }
-.foot-wash { position: absolute; left: 0; right: 0; bottom: 0; height: 40vh; background: linear-gradient(0deg, rgba(255, 205, 120, 0.35), transparent 40%); opacity: 0; z-index: var(--z-light); pointer-events: none; }
+.foot-wash { position: absolute; left: 0; right: 0; bottom: 0; height: 34vh; background: linear-gradient(0deg, rgba(225, 29, 72, 0.16), transparent 44%); opacity: 0; z-index: var(--z-light); pointer-events: none; }
 html.no-js .lamp__glow, html[data-motion="reduced"] .lamp__glow { opacity: 1; transform: translate(-50%, 50%) scale(1); }
 html.no-js .foot-wash, html[data-motion="reduced"] .foot-wash { opacity: 0.7; }
 
-/* ---------- Spot ---------- */
+/* ---------- Soğuk Beyaz Sahne Spotu ---------- */
 .spot-cone {
     position: absolute; top: -8%; left: 50%; width: 62vw; height: 118%; translate: -50% 0;
     transform-origin: 50% 0; z-index: var(--z-light); pointer-events: none;
-    background: linear-gradient(180deg, rgba(255, 222, 160, 0.22), rgba(255, 222, 160, 0) 85%);
+    background: linear-gradient(180deg, rgba(226, 236, 255, 0.17), rgba(129, 140, 248, 0.04) 55%, rgba(226, 236, 255, 0) 85%);
     clip-path: polygon(48.5% 0, 51.5% 0, 100% 100%, 0 100%);
 }
 .spot-pool {
     position: absolute; left: 50%; top: 46%; width: 60vmin; height: 60vmin; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 222, 160, 0.30) 0%, rgba(255, 222, 160, 0.12) 40%, transparent 68%);
+    background: radial-gradient(circle, rgba(226, 236, 255, 0.24) 0%, rgba(129, 140, 248, 0.10) 40%, transparent 68%);
     z-index: var(--z-overlight); pointer-events: none; will-change: transform; transform: translate(-50%, -50%);
 }
 @media (min-width: 900px) and (hover: hover) { .spot-pool { mix-blend-mode: soft-light; } }
@@ -111,9 +109,9 @@ html[data-motion="reduced"] .dust, html.no-js .dust { display: none; }
 
 /* ---------- Hero içeriği ---------- */
 .hero__inner { position: relative; z-index: var(--z-content); text-align: center; max-width: 840px; margin-inline: auto; padding: clamp(4rem, 10vh, 7rem) var(--pad-x) clamp(6rem, 14vh, 9rem); }
-.hero__tag { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: var(--step--2); letter-spacing: 0.32em; text-transform: uppercase; color: var(--spot-2); border: 1px solid rgba(244, 201, 121, 0.55); border-radius: 999px; padding: 0.45rem 1.1rem; margin-bottom: 1.6rem; }
-.hero__tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--spot-2); box-shadow: 0 0 10px 2px rgba(244, 201, 121, 0.6); }
-.hero h1 { color: var(--stage); text-shadow: 0 2px 30px rgba(0,0,0,0.35); }
+.hero__tag { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: var(--step--2); letter-spacing: 0.3em; text-transform: uppercase; color: #ffffff; background: rgba(225, 29, 72, 0.14); border: 1px solid rgba(255, 77, 121, 0.6); border-radius: var(--r-1); padding: 0.44rem 1.05rem; margin-bottom: 1.6rem; }
+.hero__tag::before { content: ""; width: 6px; height: 6px; border-radius: 1px; background: var(--spot-2); box-shadow: 0 0 10px 2px rgba(255, 77, 121, 0.75); }
+.hero h1 { color: #ffffff; text-shadow: 0 4px 32px rgba(6, 9, 20, 0.65); }
 .hero h1 em { color: var(--spot-2); }
 .hero__lede { margin: 1.4rem auto 2.2rem; max-width: 56ch; color: var(--night-text-2); font-size: var(--step-1); line-height: 1.55; }
 .hero__ctas { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
@@ -129,16 +127,16 @@ html.no-js .finale .curtain__leg--l, html[data-motion="reduced"] .finale .curtai
 html.no-js .finale .curtain__leg--r, html[data-motion="reduced"] .finale .curtain__leg--r { transform: translateX(64%); }
 .finale > .container { position: relative; z-index: 3; }
 
-/* Tam hareket modunda GSAP başlangıç durumlarını yazana kadar hero içeriğini gizle; JS gelmezse <head> 5 sn içinde reduced'a düşer */
+/* Tam hareket modunda GSAP başlangıç durumlarını yazana kadar hero içeriğini gizle */
 html[data-motion="full"]:not(.motion-ready) .hero__inner > *,
 html[data-motion="full"]:not(.motion-ready) .hero__hint,
 html[data-motion="full"]:not(.motion-ready) .spot-cone,
 html[data-motion="full"]:not(.motion-ready) .spot-pool { opacity: 0; }
 .hero-line { padding-bottom: 0.08em; margin-bottom: -0.08em; }
 
-/* Hero fotoğrafı yoksa CSS sahne zeminine ahşap dokusu (yalnız o durumda indirilir) */
+/* Hero fotoğrafı yoksa CSS sahne zeminine koyu modern doku */
 .stage-bg:has(.media--missing) .stage-bg__floor {
     background:
-        linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.45) 100%),
-        url("/media/doku-ahsap-2048.webp") center / cover no-repeat, #3a2a1e;
+        linear-gradient(180deg, rgba(6, 9, 20, 0.72), rgba(6, 9, 20, 0.25) 35%, rgba(6, 9, 20, 0.65) 100%),
+        url("/media/doku-ahsap-2048.webp") center / cover no-repeat, #0b1022;
 }

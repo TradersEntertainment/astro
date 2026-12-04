@@ -1,55 +1,66 @@
 /* ============================================================
-   Sahneler — bölüm yerleşimleri
+   Sahneler — bölüm yerleşimleri (modern keskin çizgiler)
    ============================================================ */
 
 /* Program notu şeridi */
-.notu { padding-block: 1.4rem; border-block: 1px solid var(--rule); }
+.notu { padding-block: 1.35rem; border-block: 1px solid var(--rule); }
 .notu__inner { display: flex; align-items: center; justify-content: center; gap: 1.2rem 2.2rem; flex-wrap: wrap; text-align: center; }
 .notu__item { display: inline-flex; align-items: center; gap: 0.7rem; font-size: var(--step--1); color: var(--ink-2); }
 .notu__item strong { color: var(--ink); font-weight: 700; }
-.notu__sep { width: 1px; height: 22px; background: var(--rule); }
+.notu__sep { width: 1px; height: 20px; background: var(--rule); }
 
 /* Perde I — biletler */
 .tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2rem); align-items: start; }
 .tickets .media { aspect-ratio: 4 / 3; }
 
+/* Perde I — atölyelerden kareler */
+.gallery { margin-top: clamp(2.8rem, 6vw, 4.2rem); padding-top: clamp(2rem, 4vw, 2.8rem); border-top: 1px solid var(--rule); }
+.gallery__head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem 2rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.gallery__head h3 { font-size: var(--step-1); color: var(--ink); }
+.gallery__head p { font-size: var(--step--1); color: var(--ink-3); max-width: 58ch; }
+.gallery__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 2vw, 1.3rem); }
+.gallery__card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-2); overflow: hidden; box-shadow: 0 10px 26px -20px rgba(11, 16, 32, 0.22); transition: border-color 0.2s ease, transform 0.25s var(--ease-out); }
+.gallery__card:hover { border-color: rgba(11, 16, 32, 0.28); transform: translateY(-2px); }
+.gallery__card .media { aspect-ratio: 4 / 3; border-radius: 0; }
+.gallery__card figcaption { padding: 0.72rem 0.9rem; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0.01em; border-top: 1px solid var(--rule-soft); }
+
 /* Perde II — yöntem */
 .method { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .method__figure { position: sticky; top: calc(var(--masthead-h) + 24px); }
 .method__figure svg { width: min(100%, 420px); height: auto; margin-inline: auto; }
-.method__figure .mask-face { fill: url(#faceGrad); stroke: var(--brass); stroke-width: 1.5; }
-.method__figure .mask-feature { fill: var(--night-2); stroke: var(--brass); stroke-width: 1.2; }
-.method__figure .mask-ribbon { fill: none; stroke: var(--curtain); stroke-width: 6; stroke-linecap: round; opacity: 0.7; }
-.method__figure .mask-cone { fill: url(#coneGrad); opacity: 0.6; }
-.method__caption { text-align: center; margin-top: 0.8rem; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--night-text-2); }
+.method__figure .mask-face { fill: url(#faceGrad); stroke: var(--brass-2); stroke-width: 1.5; }
+.method__figure .mask-feature { fill: var(--night-2); stroke: var(--spot-2); stroke-width: 1.25; }
+.method__figure .mask-ribbon { fill: none; stroke: var(--spot); stroke-width: 4; stroke-linecap: square; opacity: 0.8; }
+.method__figure .mask-cone { fill: url(#coneGrad); opacity: 0.65; }
+.method__caption { text-align: center; margin-top: 0.8rem; font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--night-text-2); }
 .method__text p { color: var(--night-text); max-width: 62ch; }
 .method__text p + p { margin-top: 1rem; }
-.method__src { margin-top: 1.4rem; font-size: 0.82rem; color: var(--night-text-2); border-left: 3px solid var(--spot); padding-left: 0.9rem; }
+.method__src { margin-top: 1.4rem; font-size: 0.82rem; color: var(--night-text-2); border-left: 2px solid var(--spot-2); padding-left: 0.95rem; }
 .method__points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin-top: 2rem; }
-.method__point { background: rgba(248, 243, 234, 0.06); border: 1px solid var(--night-rule); border-radius: var(--r-2); padding: 1.1rem 1.25rem; }
-.method__point h4 { font-size: 1.05rem; color: var(--spot-2); margin-bottom: 0.3rem; }
+.method__point { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--night-rule); border-left: 2px solid var(--spot-2); border-radius: var(--r-2); padding: 1.1rem 1.25rem; }
+.method__point h4 { font-size: 1.05rem; color: #ffffff; margin-bottom: 0.35rem; }
 .method__point p { font-size: 0.9rem; color: var(--night-text-2); }
 
 /* Ara — formatlar */
 .formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
-.format__ico { width: 48px; height: 48px; border-radius: 12px; background: var(--paper); border: 1px solid var(--rule); display: grid; place-items: center; margin-bottom: 1rem; }
-.format__ico svg { width: 22px; height: 22px; fill: none; stroke: var(--curtain); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.format h3 { font-size: var(--step-1); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.format__ico { width: 46px; height: 46px; border-radius: var(--r-2); background: var(--paper); border: 1px solid var(--rule); display: grid; place-items: center; margin-bottom: 1rem; box-shadow: inset 0 -2px 0 var(--spot); }
+.format__ico svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.format h3 { font-size: var(--step-1); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; color: var(--ink); }
 .format p { font-size: var(--step--1); color: var(--ink-2); }
 
 /* Perde III — eğitmen */
 .tutor { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .tutor__portrait { position: sticky; top: calc(var(--masthead-h) + 24px); }
-.tutor__portrait .media { aspect-ratio: 4 / 5; box-shadow: 0 22px 48px -28px rgba(36, 29, 24, 0.38), 0 0 0 1px rgba(182, 137, 59, 0.25); }
+.tutor__portrait .media { aspect-ratio: 4 / 5; box-shadow: 12px 12px 0 var(--stage-2), 12px 12px 0 1px var(--rule), 0 0 0 1px var(--rule); }
 .tutor__portrait .media img { object-position: 50% 20%; }
 .tutor__text .section-head { margin-bottom: 1.2rem; }
 .tutor__text h2 { margin-bottom: 0.45rem; }
 .tutor__roles { font-size: var(--step--2); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); line-height: 1.6; }
-.tutor__quote { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: var(--step-1); line-height: 1.38; color: var(--ink); border-left: 3px solid var(--brass); padding-left: 1rem; margin: 1.4rem 0 1.5rem; max-width: 44ch; }
+.tutor__quote { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: var(--step-1); line-height: 1.38; color: var(--ink); border-left: 3px solid var(--spot); padding-left: 1rem; margin: 1.4rem 0 1.5rem; max-width: 44ch; }
 .tutor__text p:not(.tutor__roles) { color: var(--ink-2); max-width: 60ch; }
 .tutor__text p:not(.tutor__roles) + p:not(.tutor__roles) { margin-top: 0.95rem; }
 .tutor__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.8rem; padding-block: 1.2rem; border-block: 1px solid var(--rule); }
-.tutor__facts dt { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); color: var(--curtain); line-height: 1.15; }
+.tutor__facts dt { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); color: var(--spot); line-height: 1.15; }
 .tutor__facts dd { font-size: 0.8rem; color: var(--ink-3); margin-top: 0.25rem; line-height: 1.4; }
 .tutor__text .cert { margin-top: 1.8rem; }
 
@@ -58,13 +69,14 @@
 
 /* Final */
 .finale__inner { position: relative; z-index: 3; text-align: center; padding-block: clamp(5rem, 12vw, 9rem); }
-.finale__inner h2 { color: var(--stage); max-width: 22ch; margin: 1.4rem auto 1rem; }
+.finale__inner h2 { color: #ffffff; max-width: 22ch; margin: 1.4rem auto 1rem; }
 .finale__inner p { color: var(--night-text-2); max-width: 50ch; margin: 0 auto 2rem; }
 .finale__legal { margin-top: 1.4rem; font-size: 0.78rem; color: var(--night-text-2); }
-.finale__legal a { text-decoration: underline; text-underline-offset: 3px; }
+.finale__legal a { text-decoration: underline; text-underline-offset: 3px; color: #ffffff; }
 
 @media (max-width: 959px) {
     .tickets { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+    .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .method { grid-template-columns: 1fr; }
     .method__figure { position: static; }
     .method__figure svg { width: min(100%, 260px); }
@@ -73,4 +85,7 @@
     .tutor { grid-template-columns: 1fr; }
     .tutor__portrait { position: static; max-width: 360px; }
     .tutor__facts { grid-template-columns: 1fr; gap: 0.85rem; }
+}
+@media (max-width: 519px) {
+    .gallery__grid { grid-template-columns: 1fr; }
 }

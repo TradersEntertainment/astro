@@ -1,20 +1,18 @@
 # public/media — lisans ve köken notu
 
-Bu klasördeki atölye, sahne ve çocuk görselleri **AI ile üretilmiştir** (temsilidir; gerçek
-kişi veya öğrenci içermez) ve arayüzde "Temsili görsel" ibaresiyle gösterilir. Kaynak dosyalar
-Ömer tarafından `ASSETS.md` içindeki promptlarla üretildi; sharp ile WebP'ye (kalite 80)
-dönüştürüldü.
+Bu klasördeki atölye fotoğrafları ve kurucu portresi **Özlem Özkan'ın gerçek çalışmaları ve kişisel arşivinden** alınmıştır. Çocukların göründüğü tüm fotoğraflarda çocuk gizliliğini korumak amacıyla bütün çocuk yüzleri yumuşak ve güçlü Gaussian blur ile kapatılmıştır; görseller metadata temizlenerek WebP formatında dışa aktarılmıştır.
+
+Yalnızca boş sahne arka planı ve ahşap zemin dokusu AI ile üretilmiş temsili dekor görselleridir (insan içermez).
 
 | Dosya | Köken | Not |
 |---|---|---|
-| hero-stage-* | AI | boş sahne, insan yok |
-| cocuk-atolye-* | AI | çocuklar arkadan/profilden, eğitmen sırtı dönük |
-| genc-atolye-* | AI | şu an sayfada kullanılmıyor, yedek |
-| yetiskin-atolye-* | AI | |
-| egitmenlik-* | AI | |
-| landing-hero-1080 | AI | tek çocuk, arkadan |
-| doku-ahsap-2048 | AI | yalnız hero fotoğrafı eksikse CSS zemin dokusu |
-| ozlem-portre-1200 | **gerçek fotoğraf gelecek** | AI ile üretilmez |
-| belge-meb | **gerçek belge taraması gelecek** | AI ile üretilmez |
-
-Gerçek, izinli atölye fotoğrafları gelirse aynı dosya adlarıyla AI görsellerin yerini alır.
+| hero-stage-* | AI (dekor) | boş sahne arka planı, insan yok |
+| doku-ahsap-2048 | AI (dekor) | yalnız hero fotoğrafı eksikse CSS zemin dokusu |
+| cocuk-atolye-* | **gerçek atölye fotoğrafı** | Özlem Özkan kişisel arşivi; tüm çocuk yüzleri bulanıklaştırılmıştır |
+| genc-atolye-* | **gerçek atölye fotoğrafı** | Özlem Özkan kişisel arşivi; tüm çocuk yüzleri bulanıklaştırılmıştır |
+| muze-atolye-* | **gerçek atölye fotoğrafı** | Özlem Özkan kişisel arşivi (müze çalışması); tüm çocuk yüzleri bulanıklaştırılmıştır |
+| yetiskin-atolye-* | **gerçek atölye fotoğrafı** | Özlem Özkan kişisel arşivi (yetişkin doğaçlama/donuk imge çalışması) |
+| egitmenlik-* | **gerçek atölye fotoğrafı** | Özlem Özkan kişisel arşivi (üniversite & yetişkin sahne atölyesi) |
+| landing-hero-1080 | **gerçek atölye fotoğrafı** | Özlem Özkan kişisel arşivi (müze çalışması, 4:5); tüm çocuk yüzleri bulanıklaştırılmıştır |
+| ozlem-portre-1200 | **gerçek fotoğraf** | Özlem Özkan kurucu portresi (1200×1500, 4:5) |
+| belge-meb | **bekleniyor** | MEB eğitmenlik belgesi taraması ulaştığında eklenecek |
