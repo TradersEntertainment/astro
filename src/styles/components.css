@@ -40,7 +40,7 @@
 
 /* ---------- Sahne etiketi ---------- */
 .scene-label { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: var(--space-5); }
-.scene-label__num { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--step-1); color: var(--curtain); }
+.scene-label__num { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--step-1); color: var(--curtain); white-space: nowrap; flex-shrink: 0; }
 .on-dark .scene-label__num { color: var(--spot-2); }
 .scene-label__title { font-weight: 700; font-size: var(--step--2); letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-3); }
 .on-dark .scene-label__title { color: var(--night-text-2); }
@@ -120,7 +120,7 @@ html.no-js .scene-label__rule, html[data-motion="reduced"] .scene-label__rule { 
 .media__caption { position: absolute; left: 0.8rem; bottom: 0.7rem; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(248, 243, 234, 0.7); background: rgba(17, 24, 41, 0.55); padding: 0.25rem 0.55rem; border-radius: 4px; }
 .media--missing .media__caption { display: none; }
 .media--portrait { border-radius: 160px 160px var(--r-2) var(--r-2); }
-.media--portrait .media__fallback { display: grid; place-items: center; }
+.media--portrait.media--missing .media__fallback { display: grid; place-items: center; }
 .media--portrait .monogram { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(4rem, 9vw, 7rem); color: var(--stage); position: relative; }
 
 /* ---------- Belge çerçevesi ---------- */

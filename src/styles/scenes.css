@@ -40,10 +40,17 @@
 /* Perde III — eğitmen */
 .tutor { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .tutor__portrait { position: sticky; top: calc(var(--masthead-h) + 24px); }
-.tutor__portrait .media { aspect-ratio: 4 / 5; }
-.tutor__text h2 { margin-bottom: 1rem; }
-.tutor__text p { color: var(--ink-2); max-width: 58ch; }
-.tutor__text p + p { margin-top: 0.9rem; }
+.tutor__portrait .media { aspect-ratio: 4 / 5; box-shadow: 0 22px 48px -28px rgba(36, 29, 24, 0.38), 0 0 0 1px rgba(182, 137, 59, 0.25); }
+.tutor__portrait .media img { object-position: 50% 20%; }
+.tutor__text .section-head { margin-bottom: 1.2rem; }
+.tutor__text h2 { margin-bottom: 0.45rem; }
+.tutor__roles { font-size: var(--step--2); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); line-height: 1.6; }
+.tutor__quote { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: var(--step-1); line-height: 1.38; color: var(--ink); border-left: 3px solid var(--brass); padding-left: 1rem; margin: 1.4rem 0 1.5rem; max-width: 44ch; }
+.tutor__text p:not(.tutor__roles) { color: var(--ink-2); max-width: 60ch; }
+.tutor__text p:not(.tutor__roles) + p:not(.tutor__roles) { margin-top: 0.95rem; }
+.tutor__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.8rem; padding-block: 1.2rem; border-block: 1px solid var(--rule); }
+.tutor__facts dt { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); color: var(--curtain); line-height: 1.15; }
+.tutor__facts dd { font-size: 0.8rem; color: var(--ink-3); margin-top: 0.25rem; line-height: 1.4; }
 .tutor__text .cert { margin-top: 1.8rem; }
 
 /* Perde IV — gişe */
@@ -65,4 +72,5 @@
     .formats { grid-template-columns: 1fr; }
     .tutor { grid-template-columns: 1fr; }
     .tutor__portrait { position: static; max-width: 360px; }
+    .tutor__facts { grid-template-columns: 1fr; gap: 0.85rem; }
 }

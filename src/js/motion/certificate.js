@@ -12,9 +12,9 @@ export const certificate = {
         if (rect) gsap.set(rect, { drawSVG: '0%' });
         if (rosette) gsap.set(rosette, { scale: 0, rotation: -30, transformOrigin: '50% 50%' });
         if (cert) {
-            const tl = gsap.timeline({ scrollTrigger: { trigger: cert, start: 'top 82%', once: true } });
-            if (rect) tl.to(rect, { drawSVG: '0% 100%', duration: 1.4, ease: 'power2.inOut' }, 0);
-            if (rosette) tl.to(rosette, { scale: 1, rotation: 0, duration: 0.9, ease: 'back.out(1.6)' }, 0.6);
+            const tl = gsap.timeline({ scrollTrigger: { trigger: cert, start: 'top 92%', once: true } });
+            if (rect) tl.to(rect, { drawSVG: '0% 100%', duration: 1.2, ease: 'power2.inOut', onComplete: () => gsap.set(rect, { clearProps: 'strokeDasharray,strokeDashoffset' }) }, 0);
+            if (rosette) tl.to(rosette, { scale: 1, rotation: 0, duration: 0.9, ease: 'back.out(1.6)' }, 0.45);
         }
         if (portrait) {
             gsap.fromTo(portrait, { scale: 1.08 }, {
