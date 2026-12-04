@@ -1,7 +1,8 @@
 /* Hareket katmanının CSS tarafı: yalnızca html.motion-ready + data-motion=full iken başlangıç durumları gizlenir. */
 html[data-motion="full"].motion-ready [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 1.1s var(--ease-out), transform 1.3s var(--ease-out); }
 html[data-motion="full"].motion-ready [data-reveal].is-in { opacity: 1; transform: none; }
-.split .line-mask { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.line-mask-mask { padding-block: .12em .28em; margin-block: -.12em -.28em; }
+.line-mask { display: block; }
 html[data-motion="full"].motion-ready .reading .w { opacity: .3; }
 html[data-motion="full"].motion-ready .reading .w.is-lit { opacity: 1; }
 .program__panel:not([hidden]), .faq__a:not([hidden]) { animation: panelIn .7s var(--ease-out); }

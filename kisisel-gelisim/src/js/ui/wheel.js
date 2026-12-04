@@ -69,8 +69,14 @@ export function initWheel() {
             values[i] = Number(input.value); out.textContent = input.value; paint();
             animateTo(i); summarize(); save();
         });
-        input.addEventListener('focus', () => wedges.forEach((w, j) => w.classList.toggle('is-dim', j !== i)));
-        input.addEventListener('blur', () => wedges.forEach((w) => w.classList.remove('is-dim')));
+        const highlight = (active) => wedges.forEach((w, j) => w.classList.toggle('is-dim', active && j !== i));
+        input.addEventListener('focus', () => highlight(true));
+        input.addEventListener('blur', () => highlight(false));
+        row.addEventListener('pointerenter', () => highlight(true));
+        row.addEventListener('pointerleave', () => { if (document.activeElement !== input) highlight(false); });
+        wedges[i].addEventListener('pointerenter', () => highlight(true));
+        wedges[i].addEventListener('pointerleave', () => { if (document.activeElement !== input) highlight(false); });
+        wedges[i].addEventListener('click', () => input.focus());
         return input;
     });
 

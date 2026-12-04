@@ -12,7 +12,8 @@ export const parallax = {
             tws.push(gsap.to(hero.querySelector('.hero__inner'), { yPercent: -12, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } }));
         }
         document.querySelectorAll('[data-parallax]').forEach((fig) => {
-            const target = fig.querySelector('img') && !fig.classList.contains('media--missing') ? fig.querySelector('img') : fig.querySelector('.media__fallback') || fig;
+            const targets = fig.querySelectorAll('img, .media__fallback');
+            const target = targets.length ? targets : fig;
             tws.push(gsap.fromTo(target, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: fig.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
         });
         return () => tws.forEach((t) => { t.scrollTrigger?.kill(); t.revert(); });

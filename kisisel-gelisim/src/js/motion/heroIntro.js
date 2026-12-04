@@ -18,7 +18,7 @@ export const heroIntro = {
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => { try { sessionStorage.setItem(INTRO_SEEN_KEY, '1'); } catch { /* yok */ } } });
         tl.fromTo(media, { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 3.2, ease: 'power2.out' }, 0)
           .fromTo(kicker, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.4 }, 0.5)
-          .fromTo(split.lines, { yPercent: 105 }, { yPercent: 0, duration: 1.6, stagger: 0.14 }, 0.65)
+          .fromTo(split.lines, { yPercent: 120 }, { yPercent: 0, duration: 1.6, stagger: 0.14 }, 0.65)
           .fromTo(lede, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.4 }, 1.25)
           .fromTo(ctas, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.4, stagger: 0.1 }, 1.45)
           .fromTo(cue, { opacity: 0 }, { opacity: 1, duration: 1 }, 1.9);

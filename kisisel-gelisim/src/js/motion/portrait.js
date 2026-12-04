@@ -5,10 +5,10 @@ export const portrait = {
     name: 'portrait',
     sel: '.about__portrait',
     init(fig) {
-        const inner = fig.querySelector('img') || fig.querySelector('.media__fallback');
+        const inner = fig.querySelectorAll('img, .media__fallback');
         const tl = gsap.timeline({ scrollTrigger: { trigger: fig, start: 'top 80%', once: true } });
         tl.fromTo(fig, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.8, ease: 'expo.inOut' })
-          .fromTo(inner, { scale: 1.2 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, 0.2);
-        return () => { tl.scrollTrigger?.kill(); tl.kill(); gsap.set([fig, inner], { clearProps: 'all' }); };
+          .fromTo(inner, { scale: 1.14 }, { scale: 1, duration: 2.2, ease: 'expo.out' }, 0.2);
+        return () => { tl.scrollTrigger?.kill(); tl.kill(); gsap.set([fig, ...inner], { clearProps: 'all' }); };
     },
 };

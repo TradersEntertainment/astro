@@ -22,7 +22,7 @@ ul, ol { list-style: none; }
 :focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 3px; border-radius: 3px; }
 .on-dark :focus-visible, .hero :focus-visible, .finale :focus-visible, .footer :focus-visible { outline-color: var(--focus); }
 
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; letter-spacing: -0.012em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.12; letter-spacing: -0.012em; text-wrap: balance; }
 h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-2); }
 h1 em, h2 em, h3 em { font-style: italic; color: var(--gold-ink); }
