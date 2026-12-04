@@ -11,7 +11,7 @@ export const reveals = {
         const flush = () => {
             scheduled = false;
             queue.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
-                 .forEach((el, i) => gsap.delayedCall(i * 0.07, () => el.classList.add('is-in')));
+                 .forEach((el, i) => gsap.delayedCall(i * 0.1, () => el.classList.add('is-in')));
             queue = [];
         };
         const io = new IntersectionObserver((entries) => {
@@ -21,7 +21,7 @@ export const reveals = {
                 queue.push(en.target);
             }
             if (queue.length && !scheduled) { scheduled = true; requestAnimationFrame(flush); }
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
         els.forEach((el) => io.observe(el));
         return () => io.disconnect();
     },

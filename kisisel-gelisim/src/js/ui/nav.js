@@ -1,10 +1,9 @@
 // Masthead: zemine göre açık/koyu, aşağı hızlı kaydırınca gizlenir, aktif bağlantı ve ilerleme izi.
-const DARK = '.hero, .on-night, .finale, .footer, #cark';
+const DARK = '.hero, .on-dark, .finale, .footer';
 
 export function initNav() {
     const mh = document.getElementById('masthead');
     if (!mh) return;
-    const trail = mh.querySelector('.masthead__trail span');
     const links = [...mh.querySelectorAll('.nav a')];
     const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     const darks = [...document.querySelectorAll(DARK)];
@@ -26,8 +25,6 @@ export function initNav() {
         if (down && y > innerHeight * 1.2) mh.classList.add('is-hidden');
         else if (up) mh.classList.remove('is-hidden');
         lastY = y;
-        const max = document.documentElement.scrollHeight - innerHeight;
-        trail?.parentElement.style.setProperty('--p', String(max > 0 ? y / max : 0));
         // aktif bağlantı
         let active = -1;
         targets.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * 0.4) active = i; });

@@ -8,10 +8,11 @@
     "dev": "vite",
     "prebuild": "node scripts/copy-fonts.mjs",
     "build": "vite build",
-    "postbuild": "node scripts/check-placeholders.mjs",
+    "postbuild": "node scripts/check-placeholders.mjs && node scripts/check-media.mjs",
     "preview": "vite preview",
     "start": "vite preview --host 0.0.0.0 --port ${PORT:-4173}",
-    "check:placeholders": "node scripts/check-placeholders.mjs"
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "check:media": "node scripts/check-media.mjs"
   },
   "devDependencies": {
     "vite": "^8.0.10"

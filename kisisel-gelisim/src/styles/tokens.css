@@ -14,36 +14,27 @@
 @font-face { font-family: "Manrope Fallback"; src: local("Arial"), local("Helvetica Neue"); size-adjust: 103%; ascent-override: 102%; descent-override: 29%; }
 
 :root {
-    --day: #f6f1e8;
-    --day-2: #efe7d9;
-    --paper: #fffcf6;
-    --ink: #181d2e;
-    --ink-2: #4a5065;
-    --ink-3: #848a9c;
-    --rule: rgba(24, 29, 46, 0.13);
-    --rule-soft: rgba(24, 29, 46, 0.06);
+    --paper: #f4f1ea;
+    --paper-2: #ebe6dc;
+    --stone: #e2dccf;
+    --white: #fbfaf7;
+    --ink: #15181f;
+    --ink-2: #4b4f58;
+    --ink-3: #868991;
+    --rule: rgba(21, 24, 31, 0.12);
+    --rule-soft: rgba(21, 24, 31, 0.06);
 
-    --night: #121834;
-    --night-2: #0b1024;
-    --night-3: #070a18;
-    --dusk: #2b2853;
-    --dusk-2: #4a3a6b;
-    --rose: #e59c86;
-    --rose-2: #f3c3ae;
-    --sun: #f2b45a;
-    --sun-2: #ffd58e;
-    --sun-3: #ffefcc;
-    --ember: #e07a45;
-    --ember-2: #c85f2c;
-    --moss: #4e6b58;
-    --moss-2: #7f9a83;
-    --stone: #b9b2a4;
-    --snow: #dfe3f7;
+    --night: #14171e;
+    --night-2: #0e1015;
+    --night-text: rgba(244, 241, 234, 0.94);
+    --night-text-2: rgba(244, 241, 234, 0.66);
+    --night-rule: rgba(244, 241, 234, 0.14);
 
-    --night-text: rgba(240, 238, 250, 0.92);
-    --night-text-2: rgba(222, 220, 240, 0.66);
-    --night-rule: rgba(222, 220, 240, 0.14);
-    --focus: #ffd58e;
+    --gold: #c3a06a;
+    --gold-2: #dcc496;
+    --gold-ink: #8a6a3a;
+    --sage: #6e7c69;
+    --focus: #dcc496;
 
     --font-display: "Instrument Serif", "Serif Fallback", Georgia, serif;
     --font-body: "Manrope Variable", "Manrope Fallback", "Helvetica Neue", Arial, sans-serif;
@@ -53,15 +44,15 @@
     --step-0: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
     --step-1: clamp(1.25rem, 1.12rem + 0.6vw, 1.5rem);
     --step-2: clamp(1.6rem, 1.35rem + 1.1vw, 2.2rem);
-    --step-3: clamp(2.3rem, 1.75rem + 2.4vw, 3.6rem);
-    --step-4: clamp(3rem, 1.9rem + 4.8vw, 6.2rem);
+    --step-3: clamp(2.4rem, 1.8rem + 2.6vw, 3.9rem);
+    --step-4: clamp(3rem, 1.9rem + 4.6vw, 6rem);
 
-    --section-y: clamp(5rem, 10vw, 9rem);
+    --section-y: clamp(5.5rem, 11vw, 10rem);
     --pad-x: clamp(1.25rem, 5vw, 3rem);
-    --masthead-h: 72px;
-    --r-1: 10px; --r-2: 18px; --r-3: 28px;
+    --masthead-h: 76px;
+    --r-1: 6px; --r-2: 10px; --r-3: 14px;
 
-    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
-    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }

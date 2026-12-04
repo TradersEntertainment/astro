@@ -1,7 +1,6 @@
 // Nefes istasyonu: ritim seç → küre fazlara göre büyür/küçülür, halka döngü ilerlemesini çizer.
 // "Sesli rehber": public/audio/nefes-*.mp3 varsa onları çalar (ör. ElevenLabs ile üretilmiş Türkçe ses),
 // yoksa tarayıcının Türkçe konuşma sentezine düşer. Ses dosyası adları: nefes-al, tut, nefes-ver.
-import { sfx } from '../sfx.js';
 
 const MODES = {
     kutu: [['Nefes al', 4, 'in'], ['Tut', 4, 'hold'], ['Nefes ver', 4, 'out'], ['Tut', 4, 'hold']],
@@ -66,7 +65,6 @@ export function initBreath() {
             if (kind === 'in') setScale(SCALE_IN, dur);
             if (kind === 'out') setScale(1, dur);
             speak(label);
-            sfx('breath', { kind, dur });
         };
         enter(0);
         const loop = (now) => {

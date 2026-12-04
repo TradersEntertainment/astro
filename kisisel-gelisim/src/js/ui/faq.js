@@ -16,7 +16,6 @@ export function initFaq() {
             a.hidden = !open;
             item.classList.toggle('is-open', open);
             document.dispatchEvent(new Event('layout:change'));
-            if (open) document.dispatchEvent(new CustomEvent('sfx:chime', { detail: { soft: true } }));
         });
     });
 }

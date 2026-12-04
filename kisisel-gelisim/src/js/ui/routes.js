@@ -1,14 +1,14 @@
-// Rota kartları: "Detaylar" düğmesi paneli açar/kapatır (aria-expanded)
-export function initRoutes() {
-    document.querySelectorAll('.route__toggle').forEach((btn) => {
+// Program kartları: "Detaylar" paneli (aria-expanded)
+export function initPrograms() {
+    document.querySelectorAll('.program__toggle').forEach((btn) => {
         const panel = btn.nextElementSibling;
+        const label = btn.querySelector('span');
         btn.addEventListener('click', () => {
             const open = btn.getAttribute('aria-expanded') !== 'true';
             btn.setAttribute('aria-expanded', String(open));
             panel.hidden = !open;
-            btn.firstChild.textContent = open ? 'Kapat ' : 'Detaylar ';
+            label.textContent = open ? 'Kapat' : 'Detaylar';
             document.dispatchEvent(new Event('layout:change'));
-            document.dispatchEvent(new CustomEvent('sfx:step', { detail: { soft: true } }));
         });
     });
 }

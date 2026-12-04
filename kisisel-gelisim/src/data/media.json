@@ -1,0 +1,10 @@
+{
+  "hero-safak":   { "files": ["hero-safak-1920.webp", "hero-safak-1280.webp", "hero-safak-portrait-1080.webp"], "ratio": "16:9 + 3:4", "where": "Hero (tam ekran)" },
+  "rota-kesif":   { "files": ["rota-kesif-1200.webp", "rota-kesif-800.webp"], "ratio": "4:3", "where": "Programlar · Keşif Görüşmesi" },
+  "rota-donusum": { "files": ["rota-donusum-1200.webp", "rota-donusum-800.webp"], "ratio": "4:3", "where": "Programlar · Dönüşüm Programı" },
+  "rota-odak":    { "files": ["rota-odak-1200.webp", "rota-odak-800.webp"], "ratio": "4:3", "where": "Programlar · Odak Seansı" },
+  "yontem-tas":   { "files": ["yontem-tas-1200.webp"], "ratio": "4:5", "where": "Yöntem" },
+  "nefes-gol":    { "files": ["nefes-gol-1920.webp", "nefes-gol-1280.webp"], "ratio": "16:9", "where": "Nefes arası (arka plan)" },
+  "koc-portre":   { "files": ["koc-portre-1200.webp"], "ratio": "4:5", "where": "Hakkında · GERÇEK FOTOĞRAF", "ai": false },
+  "zirve":        { "files": ["zirve-1920.webp", "zirve-1280.webp", "zirve-portrait-1080.webp"], "ratio": "16:9 + 3:4", "where": "Son çağrı (finale)" }
+}

@@ -4,17 +4,16 @@ import { gsap } from '../gsap.js';
 import { WHEEL_KEY } from '../config.js';
 import { isReduced } from '../prefs.js';
 import { waLink } from './whatsapp.js';
-import { sfx } from '../sfx.js';
 
 const AREAS = [
-    { id: 'saglik', name: 'Sağlık', c: '#4e6b58', tip: 'Uyku, hareket ve beslenmeden yalnızca birini seçin; bu hafta tek bir küçük değişiklik yeter.' },
-    { id: 'kariyer', name: 'Kariyer', c: '#2f4a7a', tip: 'İşinizde sizi en çok besleyen ve en çok tüketen iki görevi yazın. Oran neyi söylüyor?' },
-    { id: 'finans', name: 'Finans', c: '#8a6a2e', tip: 'Bir ay boyunca harcamaları yalnızca izleyin, yargılamadan. Farkındalık her planın önündedir.' },
-    { id: 'iliski', name: 'İlişkiler', c: '#b5524a', tip: 'Bu hafta değer verdiğiniz bir kişiye, ondan bir şey istemeden zaman ayırın.' },
-    { id: 'aile', name: 'Aile', c: '#c9773f', tip: 'Ailede tekrar eden bir ritüel, örneğin haftada bir ortak yemek, bağı sessizce güçlendirir.' },
-    { id: 'gelisim', name: 'Gelişim', c: '#6a5a9a', tip: 'Günde on beş dakika öğrenmeye ayırın: tek konu, tek kaynak, sabit bir saat.' },
-    { id: 'keyif', name: 'Keyif', c: '#d79a3a', tip: 'Sadece keyif için yaptığınız bir şeyi takvime randevu gibi yazın. Dinlenmek de bir beceridir.' },
-    { id: 'anlam', name: 'Anlam', c: '#3d6f78', tip: 'Son bir yılda gurur duyduğunuz üç anı yazın. Altlarında hangi değer ortak?' },
+    { id: 'saglik', name: 'Sağlık', c: '#6e7c69', tip: 'Uyku, hareket ve beslenmeden yalnızca birini seçin; bu hafta tek bir küçük değişiklik yeter.' },
+    { id: 'kariyer', name: 'Kariyer', c: '#4f5868', tip: 'İşinizde sizi en çok besleyen ve en çok tüketen iki görevi yazın. Oran neyi söylüyor?' },
+    { id: 'finans', name: 'Finans', c: '#9a8566', tip: 'Bir ay boyunca harcamaları yalnızca izleyin, yargılamadan. Farkındalık her planın önündedir.' },
+    { id: 'iliski', name: 'İlişkiler', c: '#8c6f68', tip: 'Bu hafta değer verdiğiniz bir kişiye, ondan bir şey istemeden zaman ayırın.' },
+    { id: 'aile', name: 'Aile', c: '#b09272', tip: 'Ailede tekrar eden bir ritüel, örneğin haftada bir ortak yemek, bağı sessizce güçlendirir.' },
+    { id: 'gelisim', name: 'Gelişim', c: '#6d6a7c', tip: 'Günde on beş dakika öğrenmeye ayırın: tek konu, tek kaynak, sabit bir saat.' },
+    { id: 'keyif', name: 'Keyif', c: '#c2ab84', tip: 'Sadece keyif için yaptığınız bir şeyi takvime randevu gibi yazın. Dinlenmek de bir beceridir.' },
+    { id: 'anlam', name: 'Anlam', c: '#5f7376', tip: 'Son bir yılda gurur duyduğunuz üç anı yazın. Altlarında hangi değer ortak?' },
 ];
 const N = AREAS.length;
 const R0 = 46, R1 = 176, GAP = 0.018;
@@ -69,7 +68,6 @@ export function initWheel() {
         input.addEventListener('input', () => {
             values[i] = Number(input.value); out.textContent = input.value; paint();
             animateTo(i); summarize(); save();
-            sfx('tick', { v: values[i] });
         });
         input.addEventListener('focus', () => wedges.forEach((w, j) => w.classList.toggle('is-dim', j !== i)));
         input.addEventListener('blur', () => wedges.forEach((w) => w.classList.remove('is-dim')));
@@ -82,7 +80,7 @@ export function initWheel() {
         if (isReduced()) { shown[i] = values[i]; draw(i); return; }
         tweens[i]?.kill();
         const o = { v: shown[i] };
-        tweens[i] = gsap.to(o, { v: values[i], duration: opts.duration ?? 0.7, delay: opts.delay ?? 0, ease: 'elastic.out(1, 0.55)', onUpdate: () => { shown[i] = o.v; draw(i); } });
+        tweens[i] = gsap.to(o, { v: values[i], duration: opts.duration ?? 0.9, delay: opts.delay ?? 0, ease: 'expo.out', onUpdate: () => { shown[i] = o.v; draw(i); } });
     }
     const save = () => { try { localStorage.setItem(WHEEL_KEY, JSON.stringify(Object.fromEntries(AREAS.map((a, i) => [a.id, values[i]])))); } catch { /* yok */ } };
 
@@ -115,7 +113,7 @@ export function initWheel() {
 
     summarize();
     // ilk çizim: görünüme girince sıfırdan büyüsün
-    const grow = () => AREAS.forEach((_, i) => animateTo(i, { duration: 1.3, delay: 0.08 * i }));
+    const grow = () => AREAS.forEach((_, i) => animateTo(i, { duration: 1.8, delay: 0.06 * i }));
     if (isReduced()) { AREAS.forEach((_, i) => { shown[i] = values[i]; draw(i); }); return; }
     const io = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { io.disconnect(); grow(); } }, { threshold: 0.35 });
     io.observe(svg);

@@ -1,20 +1,21 @@
-# ( MARKA ADI ) — Kişisel Gelişim ve Yaşam Koçluğu ("Şafak Tırmanışı")
+# ( MARKA ADI ) — Kişisel Gelişim ve Yaşam Koçluğu
 
 Drama akademisi sitesinin (`drama-site-v3`) mimarisiyle kurulmuş, ondan ve astroloji sitesinden
 bağımsız tek sayfalık bir Vite projesi. Bu klasör kendi başına çalışır; depo kökündeki dosyalarla ortak bir şeyi yoktur.
 
-Sayfa, gece başlayıp zirvede gün doğumuyla biten bir tırmanış gibi akar. Her bölüm bir **Kamp**tır,
-sağdaki **irtifa göstergesi** ilerledikçe yükselir ve kaydırmanın her adımında bir şey olur.
+Yön: **fotoğraflı ve sade.** Görsel ağırlığı editoryal doğa fotoğrafları taşır (AI ile üretilir, bkz.
+[ASSETS.md](ASSETS.md)); hareketler yavaş ve azdır — yumuşak belirmeler, hafif paralaks, satır satır başlıklar.
 
 ## Geliştirme
 
 ```bash
 cd kisisel-gelisim
 npm install
-npm run dev       # geliştirme (fontlar public/fonts/ içine kopyalanır)
-npm run build     # dist/ — sonunda kalan yer tutucular sayılır
-npm run preview   # dist/ önizleme
-npm start         # Railway / sunucu: dist/'i $PORT üzerinden sunar
+npm run dev            # geliştirme (fontlar public/fonts/ içine kopyalanır)
+npm run build          # dist/ — sonunda kalan yer tutucular ve eksik görseller listelenir
+npm run preview        # dist/ önizleme
+npm start              # Railway / sunucu: dist/'i $PORT üzerinden sunar
+npm run check:media    # public/media içinde eksik görseller
 ```
 
 Sayfalar: `index.html` (ana sayfa), `kvkk.html` (KVKK yer tutucusu, `noindex`).
@@ -22,13 +23,10 @@ Sayfalar: `index.html` (ana sayfa), `kvkk.html` (KVKK yer tutucusu, `noindex`).
 ### Debug (`?debug=1`)
 
 ```js
-__zirve.seek(2.8)          // açılış zaman çizelgesinde saniyeye git
-__zirve.finish()           // açılışı bitir
-__zirve.replay()           // açılışı yeniden oynat
-__zirve.jump('#cark')      // bölüme anında kaydır
-__zirve.st('finale', 0.5)  // pin'li sahneyi ilerleme değerine götür (dolly, constellation, finale)
+__zirve.seek(1.2)      // açılış zaman çizelgesinde saniyeye git
+__zirve.finish()       // açılışı bitir
+__zirve.jump('#cark')  // bölüme anında kaydır
 ```
-`?debug=1&off=wind,headlamp` belirli modülleri kapatır (`off=all` hepsini).
 
 ## Yayına alma
 
@@ -37,40 +35,35 @@ Build `npm run build`, Start `npm start`.
 
 **Vercel / Netlify:** Root Directory `kisisel-gelisim`, Build `npm run build`, Output `dist`.
 
-## Bölümler ve efektler
+## Bölümler
 
-| Bölüm | Efektler |
+| Bölüm | İçerik ve hareket |
 |---|---|
-| Açılış (~5.6 sn) | karanlıktan gökyüzü, rüzgâr sesi, yıldızlar + kayan yıldız, bir nefes (ışık halkası alır/verir), başlık harf harf, 5 dağ sırtı arkadan öne yükselir, sis, patika çizilir, kafa lambası patikadan tırmanır (adım sesleri), zirvede bayrak dikilir; yeniden oynat düğmesi. Tekrar ziyarette 2.5×, ilk dokunuşta 6× hızlanır |
-| Tırmanışa giriş | hero sabitlenir; gökyüzü şafağa döner (`--dawn`), dağlar kadraja yükselir, ön sırtlar paralaksla akar, metin süzülür |
-| Masthead | zemine göre açık/koyu, aşağı kaydırınca gizlenir, ilerleme izi, marka güneşi kaydırma hızıyla yükselir |
-| İrtifa göstergesi | bölümler arası enterpole edilen metre, kamp çentikleri, kamp geçilince çan sesi, zirvede parlama |
-| Yola çıkmadan | mühür halkaları çizilir, işaretler basılır |
-| Değerler şeridi | kaydırma hızıyla hızlanır, yön değiştirir, eğilir |
-| Kamp I · Rotalar | kartlar patikadan yükselir, topoğrafik eşyükselti çizgileri çizilir ve döner, zorluk çubukları dolar, "Ücretsiz" damgası vurulur, 3D eğim + parlama, detay paneli |
-| Sırt geçişleri | 3 katmanlı paralaks dağ siluetleri |
-| Kamp II · Yöntem | gece gökyüzü, Küçük Ayı takımyıldızı kaydırmayla çizilir, pusula iğnesi kuzeye oturur (kaydırma hızıyla titrer), kelime kelime okuma ışığı, kök notları raptiyeden salınır |
-| Dört taş | kaya kulesi: taşlar sırayla düşer, sekip oturur, ilkeler yanar, son taş güneş gibi parlar |
-| Kamp III · Yaşam Çarkı | 8 alanlı etkileşimli çark (elastik dilimler), ortalama/denge/odak alanı, öneri metni, sonucu WhatsApp'la gönderme; veriler yalnızca cihazda |
-| Ara durak · Nefes | 3 ritim (kutu, 4-7-8, uyum), büyüyen küre, döngü halkası, sesli rehber |
-| Kamp IV · Rehber | portre kemeri aşağıdan açılır, eşyükselti çizgileri çizilip döner, imza yazılır |
-| Kamp V · Yol defteri | kesikli patika çizilir, durak numaraları damgalanır, tablo daktilo gibi yazılır |
-| Sığınak · SSS | sorular iki yandan süzülür, akordeon |
-| Zirve | sahne sabitlenir, güneş zirvenin ardından doğar, ışınlar döner, sırt kenarları aydınlanır, bayrak dikilir, tibet kâsesi sesi |
-| Site geneli | koyu bölümlerde imleci izleyen kafa lambası, hızlı kaydırmada rüzgâr çizgileri, footer'da ateşböcekleri, opt-in ses (Web Audio sentezi, dosya yok), hareket anahtarı |
+| Hero | tam ekran şafak fotoğrafı; görsel yavaşça netleşip yerine oturur, başlık satır satır yükselir (~2 sn, tekrar ziyarette 2× hızlı, ilk dokunuşta biter); kaydırınca hafif paralaks |
+| Masthead | zemine göre açık/koyu, aşağı kaydırınca gizlenir |
+| Güven şeridi | sertifika, çevrim içi/yüz yüze, ücretsiz ilk görüşme |
+| I · Programlar | 3 fotoğraflı kart (ana program koyu), detay paneli |
+| II · Yöntem | dikey fotoğraf (paralaks), kelime kelime okuma ışığı, düşünce kökleri, 4 ilke |
+| III · Yaşam Çarkı | 8 alanlı etkileşimli çark, ortalama/denge/odak alanı, öneri metni, sonucu WhatsApp'la gönderme; veriler yalnızca cihazda |
+| Nefes arası | göl fotoğrafı üzerinde 3 ritim (kutu, 4-7-8, uyum), yavaş genişleyen ışık halkası, sesli rehber |
+| IV · Hakkında | koç portresi (perde gibi açılır), alıntı, özgeçmiş, yeterlilikler |
+| V · Süreç | 4 adım + yakın başlangıçlar tablosu |
+| SSS | akordeon |
+| Son çağrı | zirve fotoğrafı, Lao Tzu alıntısı, keşif görüşmesi çağrısı |
+
+Görseller yokken her `figure.media` içindeki manzara yer tutucusu görünür (`src/js/ui/media.js`).
 
 ### Erişilebilirlik
 
 - İşletim sistemindeki "hareketi azalt" ayarı ve kalıcı anahtar (`zirve:motion`) desteklenir; bu modda tüm içerik statik ve eksiksiz görünür. JS 5 sn içinde gelmezse aynı moda düşülür.
-- Klavye: atla bağlantısı, `aria-expanded` akordeonlar, `aria-pressed` ses/hareket düğmeleri, `aria-live` nefes ve çark çıktıları.
-- Animasyonla bölünen metinler (başlıklar, okuma ışığı, daktilo) ekran okuyucular için özgün metni korur.
+- Klavye: atla bağlantısı, `aria-expanded` akordeonlar, `aria-pressed` hareket düğmesi, `aria-live` nefes ve çark çıktıları.
+- Animasyonla bölünen metinler ekran okuyucular için özgün metni korur.
 
-## Ses ve görsel üretimi (opsiyonel)
+## Ses (opsiyonel)
 
-- **Sesli nefes rehberi:** `public/audio/nefes-al.mp3`, `tut.mp3`, `nefes-ver.mp3` dosyaları eklenirse
-  (ör. ElevenLabs ile Türkçe, sakin bir sesle) "Sesli rehber" onları çalar. Dosyalar yoksa tarayıcının
-  Türkçe konuşma sentezine düşülür.
-- **Portre:** `guide__arch` içine gerçek fotoğraf (`/media/koc-portre-1200.webp`, 4:5). Koç asla AI ile üretilmez.
+**Sesli nefes rehberi:** `public/audio/nefes-al.mp3`, `tut.mp3`, `nefes-ver.mp3` dosyaları eklenirse
+(ör. ElevenLabs ile Türkçe, sakin bir sesle) "Sesli rehber" onları çalar. Dosyalar yoksa tarayıcının
+Türkçe konuşma sentezine düşülür.
 
 ## Yayın öncesi doldurulacak yer tutucular
 
@@ -81,13 +74,12 @@ Build `npm run build`, Start `npm start`.
 ## Dosya yapısı
 
 ```
-index.html · kvkk.html · vite.config.js
-public/   favicon.svg · robots.txt · fonts/ (otomatik)
-scripts/  copy-fonts.mjs · check-placeholders.mjs
-src/styles/ tokens · base · components · hero · sections · fx · kvkk
-src/js/   main · config · prefs · state · sfx · gsap · debug
-          ui/     nav · whatsapp · routes · faq · altimeter · wheel · breath · sound · soundEngine
-          motion/ index (orkestra) · velocity · starfields · opening · dolly · reveals · splitHeads
-                  campLabels · seals · marquee · routes · tilt · dividers · constellation · reading
-                  cairn · guide · steps · logbook · faq · finale · headlamp · wind
+index.html · kvkk.html · vite.config.js · ASSETS.md
+public/   favicon.svg · robots.txt · og-zirve.png · media/ (AI görseller) · fonts/ (otomatik)
+scripts/  copy-fonts.mjs · check-placeholders.mjs · check-media.mjs
+src/data/ media.json
+src/styles/ tokens · base · components · sections · fx · kvkk
+src/js/   main · config · prefs · state · gsap · debug
+          ui/     nav · media · whatsapp · routes · faq · wheel · breath
+          motion/ index (orkestra) · heroIntro · parallax · reveals · splitHeads · reading · portrait
 ```
